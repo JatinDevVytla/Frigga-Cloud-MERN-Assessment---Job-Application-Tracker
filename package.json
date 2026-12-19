@@ -4,7 +4,7 @@
   "private": true,
   "description": "GAUNTLET: MERN job application tracker with stage tracking and company logos",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "concurrently -n server,client -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
