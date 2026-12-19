@@ -316,6 +316,37 @@ Recommended screenshots:
 
 ---
 
+### Demo Login Credentials
+
+Evaluators can use the following demo account to explore the application's features without creating a new account.
+
+| Field | Details |
+|---|---|
+| Email | `demo@gauntlet.com` |
+| Password | `GauntletDemo@2026` |
+| Account Name | Demo User |
+
+**Sample Job Applications**
+
+The demo account can include the following sample applications to demonstrate the application's tracking functionality:
+
+| Company | Position | Location | Status |
+|---|---|---|---|
+| Google | Software Engineer | Bengaluru | Interview |
+| Microsoft | AI/ML Engineer | Hyderabad | Applied |
+| Amazon | SDE I | Bengaluru | Offer |
+| Atlassian | Graduate Software Engineer | Bengaluru | Interview |
+| Deloitte | Associate Analyst | Bengaluru | Applied |
+| HCLTech | Graduate Engineer Trainee | Bengaluru | Offer |
+| NVIDIA | Machine Learning Engineer | Pune | Saved |
+| Accenture | Associate Software Engineer | Bengaluru | Rejected |
+| IBM | Associate Developer | Hyderabad | Applied |
+| Oracle | Consultant Associate | Bengaluru | Interview |
+
+**Note:** These are demonstration credentials and sample records previously proposed for the project. Create the account and populate its records in MongoDB before publishing them as working demo credentials. Do not use a real personal account or password.
+
+---
+
 ## 8. AI Development Experience — Code0 (CodeZero)
 
 CodeZero (Code0) is an AI-powered engineering workspace integrated into Visual Studio Code. It helps developers understand, explore, and work with existing codebases by providing repository context, code relationships, feature mapping, and development planning.
