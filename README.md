@@ -1,176 +1,373 @@
-# GAUNTLET: Job Application Tracker
+# GAUNTLET — Job Application Tracker
 
-A MERN app for tracking job applications through every round: paste the job link, mark it on campus or off campus, and move it through Applied, OA, TR1, TR2, TR3, HR Round, Offer or Rejected. The company logo appears next to each application so you can see at a glance who you applied to.
+**A full-stack MERN application for managing and tracking job applications throughout the recruitment process.**
 
-## Features
+GAUNTLET is a job application tracking platform designed to help students and job seekers organize their placement and off-campus applications in one place. Users can record applications, monitor interview progress, manage recruitment stages, and view an overview of their job search activity through a centralized dashboard.
 
-- Register and sign in (JWT). Each user sees only their own applications.
-- Add an application with job description link, company, on or off campus, stage, applied date and notes.
-- Company logo shows as soon as you paste the link, with a letter avatar fallback.
-- Progress rail on every row shows how far each application has gone. Change the stage from a dropdown on the row.
-- Stage counts at the top double as filters. Also filter by campus type and search by company.
-- Edit and delete (with a confirm dialog), with pagination.
-- Read-only pipeline summary (totals, in progress, offers, rejected, per-stage bars) built from the stats endpoint.
-- Responsive: sidebars on desktop, stage tab strip, filter sheet and bottom nav on mobile.
+The application features secure authentication, user-specific data management, application filtering, and a responsive interface.
 
-## Tech stack
+**Live Application:** [https://gauntlet-jobs.vercel.app](https://gauntlet-jobs.vercel.app)
 
-| Layer | Technology |
+**GitHub Repository:** [Frigga Cloud MERN Assessment – Job Application Tracker](https://github.com/JatinDevVytla/Frigga-Cloud-MERN-Assessment---Job-Application-Tracker)
+
+---
+
+## 1. Features and Functionality
+
+### User Authentication
+
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Secure, user-specific application data.
+- Protected application management endpoints.
+
+### Job Application Management
+
+- Add new job applications with company information and job description links.
+- Categorize applications as On-Campus or Off-Campus.
+- Record application dates and additional notes.
+- Edit existing application details.
+- Delete applications with confirmation.
+
+### Recruitment Stage Tracking
+
+Track applications through the following recruitment stages:
+
+| Stage | Description |
 |---|---|
-| Database | MongoDB (Atlas) with Mongoose |
-| Backend | Node.js, Express 4 |
-| Frontend | React 18, Vite, Tailwind CSS 3 (GAUNTLET futuristic-punk theme), Phosphor icons |
-| Auth | JWT (HS256), bcryptjs |
-| Security | helmet, express-rate-limit, input validation |
-| Tests | Jest, Supertest, mongodb-memory-server |
-| Hosting | Vercel (frontend and API), MongoDB Atlas |
+| Applied | Application submitted |
+| OA | Online Assessment |
+| TR1 | Technical Round 1 |
+| TR2 | Technical Round 2 |
+| TR3 | Technical Round 3 |
+| HR Round | Human Resources Interview |
+| Offer | Job offer received |
+| Rejected | Application rejected |
 
-## Design system
+Each application includes a visual progress indicator, allowing users to monitor their recruitment progress.
 
-The UI follows the GAUNTLET design system in `docs/design-reference/gauntlet_design_system.md` (dark only, zero radius, acid green `#AAFF00`, hot magenta `#FF2D78`, cold cyan `#00E5FF`). Tokens live in `client/tailwind.config.js`. Fonts (Bebas Neue, Space Grotesk, IBM Plex Mono, Inter) are bundled with `@fontsource` and icons with `@phosphor-icons/react`, so the strict Content Security Policy in `vercel.json` needs no CDN exceptions. The raw Stitch HTML mock-ups are kept in `docs/design-reference/` for reference only and are not part of the build.
+### Dashboard and Filtering
 
-## How the logo works
+- View total applications and recruitment statistics.
+- Monitor applications currently in progress.
+- Track offers and rejected applications.
+- Filter applications by recruitment stage.
+- Filter by campus or off-campus category.
+- Search applications by company name.
+- Paginated application listings.
 
-The server never fetches the pasted link. Fetching user-supplied URLs lets an attacker make your server call internal addresses (SSRF). Instead:
+### Company Identification
 
-1. The server parses the link as text and stores only the hostname (`companyDomain`).
-2. The browser builds the logo address from that hostname and loads the image itself.
-3. If the image fails, a coloured initial is shown.
+- Automatic company-domain extraction from job links.
+- Company logo display using domain-based favicon lookup.
+- Fallback company initials when logos are unavailable.
 
-Links from job boards (LinkedIn, Naukri, Greenhouse and similar) would show the board's logo, not the employer's. For those, the form asks you to add the company website. The logo provider is one function, `logoUrl` in `client/src/utils/domain.js`.
+### Responsive Interface
 
-## Architecture
+- Custom GAUNTLET futuristic-punk design system.
+- Dark-themed interface.
+- Responsive desktop and mobile layouts.
+- Mobile navigation and filter interface.
 
-```
-job-application-tracker/
-├── api/index.js              Vercel serverless entry (connects DB, hands off to Express)
-├── server/
-│   ├── src/
-│   │   ├── app.js            Builds the Express app (no listen, no DB connect)
-│   │   ├── server.js         Local entry: validates env, connects, listens
-│   │   ├── config/           env access, cached MongoDB connection
-│   │   ├── models/           User, Application
-│   │   ├── controllers/      auth, applications
-│   │   ├── routes/           route definitions only
-│   │   ├── middleware/       auth, rate limit, error handler
-│   │   └── utils/            validators, domain helpers, small helpers
-│   └── tests/
+---
+
+## 2. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| MongoDB Atlas | Cloud database |
+| Mongoose | MongoDB object modelling |
+| Express.js | Backend REST API |
+| React.js | Frontend user interface |
+| Node.js | Backend runtime |
+| Vite | Frontend development and build tooling |
+| Tailwind CSS | Styling and responsive design |
+| JWT | Authentication |
+| bcryptjs | Password hashing |
+| Helmet | HTTP security headers |
+| Jest | Automated testing |
+| Supertest | API testing |
+| Vercel | Application deployment |
+| Git & GitHub | Version control and source management |
+
+---
+
+## 3. Application Architecture
+
+GAUNTLET follows a modular client-server architecture.
+
+The frontend communicates with the Express backend through REST API endpoints. The backend handles authentication, request validation, business logic, and database operations using Mongoose.
+
+### Architecture Overview
+
+The following diagram illustrates the overall architecture of GAUNTLET, including the React frontend, Express backend, authentication, application management, MongoDB persistence, and external services.
+
+![GAUNTLET Application Architecture](docs/design-reference/architecture.webp)
+
+*Figure 1: GAUNTLET – Full-Stack Application Architecture*
+
+The application follows three main architectural layers:
+
+- **Frontend:** React components handle user interactions, application routing, authentication, and dashboard rendering.
+- **Backend:** Express routes, controllers, middleware, and validation handle API requests and business logic.
+- **Persistence:** MongoDB stores user accounts and job application records through Mongoose models.
+
+External services are used for database connectivity and company logo retrieval.
+
+### Project Structure
+
+```text
+Frigga-Cloud-MERN-Assessment/
+│
+├── api/
+│   └── index.js
+│
 ├── client/
 │   └── src/
-│       ├── components/       top bar, filters, summary, rows, stage rail, form, drawer, dialogs
-│       ├── pages/            AuthPage, TrackerPage
-│       ├── hooks/            useAuth, useApplications, useDebounce
-│       ├── services/         API client
-│       └── utils/            domain and link helpers
-├── docs/design-reference/    Stitch design export and GAUNTLET design system
-├── vercel.json               Rewrites, build settings, security headers
-└── .env.example
+│       ├── components/
+│       ├── pages/
+│       ├── hooks/
+│       ├── services/
+│       └── utils/
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── models/
+│   │   ├── controllers/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   └── utils/
+│   │
+│   └── tests/
+│
+├── docs/
+│   └── design-reference/
+│       └── architecture.webp
+│
+├── package.json
+├── package-lock.json
+├── vercel.json
+└── README.md
 ```
 
-## API
+### Backend API Endpoints
 
-| Method | Route | Auth | Purpose |
-|---|---|---|---|
-| GET | `/api/health` | No | Health check |
-| POST | `/api/auth/register` | No | Create account |
-| POST | `/api/auth/login` | No | Sign in |
-| GET | `/api/applications?stage=&mode=&q=&page=&limit=` | JWT | List own applications |
-| GET | `/api/applications/stats` | JWT | Count per stage |
-| POST | `/api/applications` | JWT | Create |
-| GET | `/api/applications/:id` | JWT | Read one |
-| PATCH | `/api/applications/:id` | JWT | Update any field, including stage |
-| DELETE | `/api/applications/:id` | JWT | Delete |
+| Method | Endpoint | Functionality |
+|---|---|---|
+| GET | `/api/health` | API health check |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate a user |
+| GET | `/api/applications` | Retrieve applications |
+| GET | `/api/applications/stats` | Retrieve application statistics |
+| POST | `/api/applications` | Create an application |
+| GET | `/api/applications/:id` | Retrieve a specific application |
+| PATCH | `/api/applications/:id` | Update application details |
+| DELETE | `/api/applications/:id` | Delete an application |
 
-## Security decisions
+Application endpoints require JWT authentication.
 
-| Risk | What the code does |
-|---|---|
-| Reading another user's data (IDOR) | Every query filters on `{ _id, user: req.user.id }`. Other users' records return 404. |
-| Setting someone else as owner | The owner comes from the verified token. Request fields are allow-listed. |
-| NoSQL injection | Inputs must be strings and enums are checked, so `{"$ne": null}` is rejected. |
-| Regex abuse in search | Search text is escaped and capped at 100 characters. |
-| SSRF | The server never requests the pasted link. |
-| `javascript:` links and XSS | Only `http` and `https` links are accepted, and all user text is rendered as text by React. |
-| Token forgery | JWT algorithm is pinned to HS256 and tokens expire. |
-| Account probing | Wrong email and wrong password return the same message. |
-| Password storage | bcrypt hashes, 72 character maximum, hash never selected by default. |
-| Brute force | Rate limit on auth routes. |
-| Info leaks | Central error handler hides internals. Body size is capped at 10 KB. |
-| Browser hardening | helmet on the API and a Content Security Policy on the site (`vercel.json`). |
+---
 
-## Run locally
+## 4. Security Implementation
 
-Requirements: Node.js 20, a MongoDB Atlas cluster (or local MongoDB).
+Security was considered throughout the application development process.
+
+- Passwords are hashed using bcrypt before database storage.
+- JWT authentication protects application management endpoints.
+- Database queries enforce user ownership to prevent unauthorized access to another user's applications.
+- Input validation and allow-listed fields help prevent malicious requests and mass-assignment vulnerabilities.
+- Search inputs are escaped to prevent regular-expression abuse.
+- User-supplied job links are validated to accept HTTP and HTTPS URLs.
+- The backend does not fetch user-submitted job URLs, reducing Server-Side Request Forgery (SSRF) risks.
+- Helmet provides additional HTTP security headers.
+- Rate limiting is implemented on authentication routes.
+- Centralized error handling prevents unnecessary exposure of internal server details.
+
+---
+
+## 5. Setup and Installation
+
+### Prerequisites
+
+Make sure the following are installed:
+
+- Node.js 20 or later.
+- npm.
+- Git.
+- MongoDB Atlas account or a local MongoDB instance.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/JatinDevVytla/Frigga-Cloud-MERN-Assessment---Job-Application-Tracker.git
+```
+
+Navigate into the project directory:
+
+```bash
+cd Frigga-Cloud-MERN-Assessment---Job-Application-Tracker
+```
+
+### Step 2: Install Dependencies
 
 ```bash
 npm install
-cp .env.example .env     # then fill in MONGODB_URI and JWT_SECRET
-npm run dev
 ```
 
-The API runs on http://localhost:5000 and the app on http://localhost:5173. Vite proxies `/api`, so the browser uses a single origin and no CORS setup is needed.
+### Step 3: Configure Environment Variables
 
-Generate a secret:
+Create a `.env` file in the project root using `.env.example` as a reference.
+
+Configure the following variables:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secure_jwt_secret
+```
+
+Generate a secure JWT secret using:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-## Tests
+Replace the placeholder values with your actual MongoDB connection string and generated JWT secret.
+
+**Important:** Never commit your `.env` file or expose database credentials and authentication secrets publicly.
+
+### Step 4: Run the Application
+
+Start the development environment:
+
+```bash
+npm run dev
+```
+
+The application will be available at:
+
+| Component | Local URL |
+|---|---|
+| React Frontend | http://localhost:5173 |
+| Express Backend | http://localhost:5000 |
+| API Health Check | http://localhost:5000/api/health |
+
+The Vite development server proxies API requests to the Express backend.
+
+---
+
+## 6. Testing
+
+The project includes automated tests using Jest, Supertest, and mongodb-memory-server.
+
+Run the test suite using:
 
 ```bash
 npm test
 ```
 
-The first run downloads a MongoDB binary for mongodb-memory-server, so it needs internet access. Test files:
+The tests cover:
 
-| File | Needs database | Covers |
-|---|---|---|
-| `domain.test.js` | No | Link parsing, domain cleanup, job board detection |
-| `validators.test.js` | No | Allow-listing, types, enums, partial updates |
-| `app.test.js` | No | Health, 404, bad JSON, body limit, token attacks, injection payloads |
-| `auth.test.js` | Yes | Register, duplicate email, hashing, login errors |
-| `applications.test.js` | Yes | CRUD, ownership, mass assignment, filters, search escaping, stats |
+- Application domain and URL parsing.
+- Input validation and allowed fields.
+- API health checks and error handling.
+- Authentication and registration.
+- Password hashing and login validation.
+- Application CRUD operations.
+- User ownership and access control.
+- Search, filtering, and statistics.
 
-## Deploy
+The first test run may download a MongoDB binary required by mongodb-memory-server.
 
-### 1. MongoDB Atlas
+---
 
-1. Create a free M0 cluster.
-2. Database Access: add a user with the built-in `readWrite` role limited to the `jobtracker` database. Use a long password.
-3. Network Access: add `0.0.0.0/0`. Vercel's free plan has changing outbound IPs, so Atlas cannot be limited to one address. This is a known tradeoff. A strong password and a least-privilege user are what protect the database.
-4. Connect, then Drivers: copy the connection string. Replace `<password>` and add the database name before the `?`, for example `.../jobtracker?retryWrites=true&w=majority`.
+## 7. Deployment and Demonstration
 
-Never paste the connection string into the repo, chat or screenshots.
+### Deployment
 
-### 2. Vercel
+The application is deployed using Vercel, with MongoDB Atlas providing cloud database functionality.
 
-1. Push this repo to GitHub.
-2. In Vercel choose Add New, Project, and import the repo.
-3. Framework Preset: **Other**. Root Directory: `./`. Leave build and output settings alone, they come from `vercel.json`.
-4. Environment variables (Production and Preview):
-   - `MONGODB_URI`
-   - `JWT_SECRET` (at least 32 random characters)
-   - `TRUST_PROXY` = `1`
-5. Deploy, then open `https://<your-app>.vercel.app/api/health`. You should see `{"status":"ok"}`.
-6. Open the site, create an account and add an application.
+The deployment configuration includes:
 
-### Troubleshooting
+- Vercel frontend and serverless API deployment.
+- MongoDB Atlas database connectivity.
+- Environment variable configuration.
+- API routing and rewrite configuration.
+- HTTP security headers.
 
-| Symptom | Likely cause |
-|---|---|
-| `/api/health` returns 503 | `MONGODB_URI` or `JWT_SECRET` missing or wrong, or Atlas Network Access blocks Vercel |
-| `/api/...` returns 404 | `vercel.json` missing or Framework Preset is not Other |
-| Blank page | Build failed. Check the Vercel build log |
-| Rate limit error immediately | `TRUST_PROXY` not set to `1` |
-| Logos missing | Blocked by an ad blocker, or the site has no favicon (a letter avatar shows) |
+### Live Demonstration
 
-## Known limitations
+**Application:** [https://gauntlet-jobs.vercel.app](https://gauntlet-jobs.vercel.app)
 
-- Rate limiting is in memory and per serverless instance, so limits are approximate. A shared store such as Redis would fix this.
-- The token is kept in browser storage, which is exposed if an XSS bug exists. HttpOnly cookies would be safer.
-- No email verification or password reset.
-- No stage history. Only the current stage is stored.
-- Logos come from a third-party favicon service, which sees the domains you look up. Favicons are small and unknown sites show a generic icon or an initial.
-- The job board list is a short hand-written list and will not cover every site.
-- Registration is open to anyone. Each account only sees its own data.
+**Source Code:** [GitHub Repository](https://github.com/JatinDevVytla/Frigga-Cloud-MERN-Assessment---Job-Application-Tracker)
+
+### Screenshots
+
+Application screenshots and a demonstration video can be added here.
+
+Recommended screenshots:
+
+1. Login and registration interface.
+2. Main application dashboard.
+3. Add job application interface.
+4. Recruitment stage tracking.
+5. Application statistics and filtering.
+
+---
+
+## 8. AI Development Experience — Code0 (CodeZero)
+
+CodeZero (Code0) is an AI-powered engineering workspace integrated into Visual Studio Code. It helps developers understand, explore, and work with existing codebases by providing repository context, code relationships, feature mapping, and development planning.
+
+During the development of GAUNTLET, Code0 was used as an AI-assisted development tool to explore the project structure, understand existing functionality, plan feature implementations, and support the development workflow.
+
+Its code exploration and planning capabilities helped break down the development process into smaller tasks and made it easier to understand how different parts of the application interact.
+
+### Specific Development Tasks
+
+**1. Understanding the Project Structure**
+
+Used Code0 to explore the existing repository and understand how the different parts of the application are organized. This included examining the React frontend, Express backend, API routes, database models, and their relationships.
+
+This helped in understanding the overall application architecture and identifying where different features and functionalities were implemented.
+
+**2. Feature Planning and Implementation**
+
+Used Code0 to explore existing functionality and plan the implementation of important application features. This included understanding the authentication workflow, job application management, and recruitment-stage tracking.
+
+It helped break down larger development requirements into smaller tasks and identify the relevant components and files involved in implementing changes.
+
+**3. Debugging and Code Review**
+
+Used Code0 to investigate existing code, understand potential issues, and review changes during development. Its repository context and Git-related features helped examine modified files and understand how changes affected different parts of the application.
+
+This made it easier to navigate the codebase, identify areas requiring attention, and maintain consistency while developing and improving the application.
+
+### Overall Experience
+
+Using Code0 provided a more structured approach to AI-assisted software development. Instead of relying only on individual code suggestions, it helped with understanding the repository, exploring relationships between components, and planning development tasks.
+
+It demonstrated how AI-powered engineering tools can support developers throughout the software development lifecycle, from understanding an existing codebase to implementing and reviewing changes.
+
+---
+
+## 9. Conclusion
+
+GAUNTLET demonstrates the development of a full-stack web application using the MERN stack.
+
+The project brings together frontend development, REST API design, database management, authentication, security considerations, automated testing, and cloud deployment.
+
+It addresses a practical problem faced by students and job seekers by providing a centralized platform to organize applications and track recruitment progress.
+
+The project also demonstrates the use of AI-assisted software development tools, including Code0, as part of a structured development workflow.
+
+---
+
+**Developed by:** Jatin Dev Vytla
+
+**Project:** GAUNTLET — Job Application Tracker
+
+**Repository:** [GitHub](https://github.com/JatinDevVytla/Frigga-Cloud-MERN-Assessment---Job-Application-Tracker)
+
+**Live Application:** [GAUNTLET](https://gauntlet-jobs.vercel.app)
