@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAUNTLET — Add / Edit Application</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#080808',
+        'surface': '#111113',
+        'on-surface': '#F0F0F0',
+        'surface-elevated': '#18181C',
+        'on-surface-elevated': '#F0F0F0',
+        'surface-secondary': '#A0A0A8',
+        'surface-muted': '#818187',
+        'surface-disabled': '#3A3A40',
+        'border': '#2A2A30',
+        'divider': '#1E1E22',
+        'primary': '#AAFF00',
+        'on-primary': '#080808',
+        'primary-hover': '#C8FF47',
+        'primary-pressed': '#88CC00',
+        'danger': '#FF2D78',
+        'on-danger': '#080808',
+        'cyan': '#00E5FF',
+        'on-cyan': '#080808',
+        'avatar-lime': '#1A1F10',
+        'avatar-cyan': '#101E22',
+        'avatar-magenta': '#221018',
+        'avatar-violet': '#181424',
+        'avatar-amber': '#201B10',
+        'avatar-emerald': '#101E16',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'tag': '2px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'topbar': '52px',
+        'sidebar-left': '220px',
+        'sidebar-right': '280px',
+      },
+      fontFamily: {
+        'wordmark': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"IBM Plex Mono"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'wordmark-hero': ['96px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-hero-mobile': ['64px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-nav': ['22px', { lineHeight: '1', letterSpacing: '0.05em', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '1.7', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.55', letterSpacing: '0em', fontWeight: '400' }],
+        'section-label': ['12px', { lineHeight: '16px', letterSpacing: '0.2em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'hover-snap': '80ms',
+        'pip-pop': '120ms',
+        'surface-enter': '140ms',
+      },
+      transitionDelay: {
+        'hover-snap': '0ms',
+        'pip-pop': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-snap': 'ease-out',
+        'pip-pop': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .panel-enter { animation: panel-slide-up 140ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @keyframes panel-slide-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel-enter { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #111113; }
+    ::-webkit-scrollbar-thumb { background: #2A2A30; }
+    ::-webkit-scrollbar-thumb:hover { background: #AAFF00; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body min-h-[1024px] relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-on-primary focus:px-gutter-md focus:py-gutter-xs focus:font-label focus:text-label-sm">
+    Skip to content
+  </a>
+
+  <svg class="fixed inset-0 w-full h-full pointer-events-none z-50 opacity-[0.035]" aria-hidden="true">
+    <filter id="gauntlet-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gauntlet-noise)"></rect>
+  </svg>
+
+  <!-- Dimmed Tracker Context Behind Slide-in Panel -->
+  <div aria-hidden="true" class="opacity-30 pointer-events-none select-none">
+    <header class="h-topbar bg-canvas border-b border-divider">
+      <div class="max-w-[1280px] mx-auto h-full px-gutter-xl flex items-center justify-between">
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-wordmark text-wordmark-nav text-on-surface tracking-wider">GAUNTLET<span class="text-primary">/</span></span>
+          <span class="text-surface-muted">/</span>
+          <span class="font-label text-label-sm uppercase text-surface-secondary">APPLICATIONS</span>
+        </div>
+        <span class="bg-primary text-on-primary font-label text-label-sm uppercase px-gutter-md py-1.5">+ ADD</span>
+      </div>
+    </header>
+    <div class="max-w-[1280px] mx-auto pt-gutter-xl px-gutter-xl grid grid-cols-[220px_1fr_280px] gap-gutter-xl">
+      <div class="border border-divider bg-surface h-64 p-gutter-lg font-label text-section-label text-surface-muted">STAGE</div>
+      <div class="flex flex-col gap-gutter-md">
+        <div class="border border-divider bg-surface p-gutter-lg h-28"></div>
+        <div class="border border-divider bg-surface p-gutter-lg h-28"></div>
+        <div class="border border-divider bg-surface p-gutter-lg h-28"></div>
+      </div>
+      <div class="border border-divider bg-surface h-64 p-gutter-lg font-label text-section-label text-surface-muted">PIPELINE SUMMARY</div>
+    </div>
+  </div>
+
+  <!-- Dim Overlay + 480px Slide-in Panel -->
+  <div class="fixed inset-0 bg-canvas/75 z-30 flex justify-end">
+    <main id="main-content" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" class="w-full max-w-[480px] bg-surface-elevated border-l border-border h-full flex flex-col panel-enter">
+      <!-- Frame Switcher for inspecting all 5 form states -->
+      <div class="bg-canvas border-b border-divider px-gutter-lg py-gutter-sm flex flex-wrap items-center gap-1.5">
+        <span class="font-label text-label-xs uppercase text-surface-muted mr-1">FRAME:</span>
+        <button type="button" data-frame="empty" class="px-2 py-0.5 font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-primary">EMPTY</button>
+        <button type="button" data-frame="filled" class="px-2 py-0.5 font-label text-label-xs uppercase border border-primary bg-surface-elevated text-on-surface">FILLED</button>
+        <button type="button" data-frame="warn" class="px-2 py-0.5 font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-danger">JOB BOARD</button>
+        <button type="button" data-frame="error" class="px-2 py-0.5 font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-danger">ERROR</button>
+        <button type="button" data-frame="edit" class="px-2 py-0.5 font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-primary">EDIT</button>
+      </div>
+
+      <header class="px-gutter-xl py-gutter-lg border-b border-divider flex items-center justify-between">
+        <h1 id="drawer-heading" class="font-headline text-headline-md uppercase text-on-surface">NEW APPLICATION</h1>
+        <button id="close-panel-btn" type="button" aria-label="Close panel" class="w-8 h-8 inline-flex items-center justify-center border border-border text-surface-secondary hover:border-primary hover:text-primary transition-colors duration-hover-snap">
+          <i class="ph ph-x text-base" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <form id="app-form" novalidate class="flex-1 overflow-y-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Job Description Link + Live Logo Preview -->
+        <div class="flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-section-label uppercase text-surface-secondary">JOB DESCRIPTION LINK *</span>
+            <input id="field-url" type="url" required maxlength="2048" placeholder="https://" value="https://stripe.com/jobs/listing/backend-engineer" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none placeholder:text-surface-muted focus:border-primary focus:ring-0">
+          </label>
+
+          <!-- Live Logo Preview Block -->
+          <div id="logo-preview-box" class="bg-surface border border-border p-gutter-md flex items-center gap-gutter-md">
+            <div id="logo-preview-glyph" class="w-12 h-12 shrink-0 bg-avatar-violet border border-border flex items-center justify-center font-headline text-headline-md text-on-surface" aria-hidden="true">S/</div>
+            <p id="logo-preview-hint" class="font-body text-body-sm text-surface-secondary">
+              LOGO FOR stripe.com
+            </p>
+          </div>
+
+          <!-- Job-Board Warning Variant -->
+          <div id="job-board-warning" hidden class="bg-surface border border-danger p-gutter-md flex items-start gap-gutter-sm shadow-[0_0_10px_rgba(255,45,120,0.35)]">
+            <i class="ph ph-warning text-base text-danger shrink-0 mt-0.5" aria-hidden="true"></i>
+            <p class="font-body text-body-sm text-on-surface">
+              This link is from a job board, so its logo would be wrong. Add the company website below.
+            </p>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-section-label uppercase text-surface-secondary">COMPANY *</span>
+          <input id="field-company" type="text" required maxlength="100" placeholder="Stripe" value="Stripe" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none placeholder:text-surface-muted focus:border-primary focus:ring-0">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-section-label uppercase text-surface-secondary">COMPANY WEBSITE</span>
+          <input id="field-website" type="text" maxlength="253" placeholder="stripe.com" value="stripe.com" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none placeholder:text-surface-muted focus:border-primary focus:ring-0">
+        </label>
+
+        <!-- Campus Type Radio Cards -->
+        <fieldset class="flex flex-col gap-gutter-xs">
+          <legend class="font-label text-section-label uppercase text-surface-secondary mb-gutter-xs">CAMPUS TYPE</legend>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label id="campus-off-card" class="bg-canvas border border-primary p-gutter-md flex items-center justify-between cursor-pointer transition-colors duration-hover-snap">
+              <span class="font-label text-label-sm uppercase text-on-surface">OFF CAMPUS</span>
+              <input type="radio" name="campus" value="OFF CAMPUS" checked class="sr-only">
+              <span class="w-2.5 h-2.5 bg-primary block" data-radio-pip></span>
+            </label>
+            <label id="campus-on-card" class="bg-canvas border border-border p-gutter-md flex items-center justify-between cursor-pointer transition-colors duration-hover-snap hover:border-primary">
+              <span class="font-label text-label-sm uppercase text-surface-secondary">ON CAMPUS</span>
+              <input type="radio" name="campus" value="ON CAMPUS" class="sr-only">
+              <span class="w-2.5 h-2.5 border border-border block" data-radio-pip></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-section-label uppercase text-surface-secondary">STAGE</span>
+            <select id="field-stage" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-sm py-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0">
+              <option value="Applied">Applied</option>
+              <option value="OA">OA</option>
+              <option value="TR1">TR1</option>
+              <option value="TR2">TR2</option>
+              <option value="TR3">TR3</option>
+              <option value="HR Round">HR Round</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-section-label uppercase text-surface-secondary">APPLIED ON</span>
+            <input id="field-date" type="date" value="2026-12-19" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-sm py-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-section-label uppercase text-surface-secondary">NOTES</span>
+            <span id="notes-counter" class="font-body text-label-xs text-surface-muted tabular-nums">54 / 1000</span>
+          </div>
+          <textarea id="field-notes" rows="3" maxlength="1000" placeholder="Optional notes, recruiter contact, or prep links..." class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none placeholder:text-surface-muted focus:border-primary focus:ring-0">Submitted referral via alumni network; awaiting OA link.</textarea>
+        </label>
+
+        <!-- Error Block above buttons -->
+        <div id="form-error-box" role="alert" hidden class="bg-surface border border-danger p-gutter-md flex items-start gap-gutter-sm shadow-[0_0_10px_rgba(255,45,120,0.35)]">
+          <i class="ph ph-warning-octagon text-base text-danger shrink-0 mt-0.5" aria-hidden="true"></i>
+          <ul id="form-error-list" class="font-body text-body-sm text-on-surface flex flex-col gap-1">
+            <li>company is required (1 to 100 characters)</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <button id="submit-app-btn" type="submit" class="w-full bg-primary text-on-primary font-label text-label-sm uppercase py-gutter-md px-gutter-lg border border-primary rounded-none transition-colors duration-hover-snap hover:bg-primary-hover active:bg-primary-pressed shadow-[0_0_12px_rgba(170,255,0,0.4)]">
+            ADD APPLICATION
+          </button>
+          <button id="cancel-panel-btn" type="button" class="w-full py-gutter-sm border border-border font-label text-label-sm uppercase text-surface-secondary hover:border-primary hover:text-on-surface transition-colors duration-hover-snap">
+            CANCEL
+          </button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const JOB_BOARDS = ['greenhouse.io', 'lever.co', 'workday.com', 'linkedin.com', 'indeed.com', 'wellfound.com', 'naukri.com'];
+      const frameBtns = document.querySelectorAll('[data-frame]');
+      const heading = document.getElementById('drawer-heading');
+      const urlInput = document.getElementById('field-url');
+      const companyInput = document.getElementById('field-company');
+      const websiteInput = document.getElementById('field-website');
+      const stageSelect = document.getElementById('field-stage');
+      const notesInput = document.getElementById('field-notes');
+      const notesCounter = document.getElementById('notes-counter');
+      const logoBox = document.getElementById('logo-preview-box');
+      const logoGlyph = document.getElementById('logo-preview-glyph');
+      const logoHint = document.getElementById('logo-preview-hint');
+      const warnBox = document.getElementById('job-board-warning');
+      const errorBox = document.getElementById('form-error-box');
+      const submitBtn = document.getElementById('submit-app-btn');
+
+      function updateCounter() {
+        notesCounter.textContent = `${notesInput.value.length} / 1000`;
+      }
+
+      function updatePreview() {
+        const rawUrl = urlInput.value.trim();
+        const rawSite = websiteInput.value.trim();
+        let host = rawSite;
+        let isBoard = false;
+
+        if (rawUrl) {
+          try {
+            const u = new URL(rawUrl);
+            const h = u.hostname.replace(/^www\./, '');
+            isBoard = JOB_BOARDS.some(b => h.endsWith(b));
+            if (!host && !isBoard) host = h;
+          } catch (_) {}
+        }
+
+        warnBox.hidden = !isBoard;
+        if (host) {
+          logoBox.hidden = false;
+          logoHint.textContent = `LOGO FOR ${host}`;
+          logoGlyph.textContent = host.charAt(0).toUpperCase() + '/';
+        } else {
+          logoBox.hidden = true;
+        }
+      }
+
+      function setCampus(val) {
+        const offCard = document.getElementById('campus-off-card');
+        const onCard = document.getElementById('campus-on-card');
+        const isOff = val === 'OFF CAMPUS';
+        offCard.className = `bg-canvas border ${isOff ? 'border-primary' : 'border-border'} p-gutter-md flex items-center justify-between cursor-pointer`;
+        onCard.className = `bg-canvas border ${!isOff ? 'border-primary' : 'border-border'} p-gutter-md flex items-center justify-between cursor-pointer`;
+        offCard.querySelector('[data-radio-pip]').className = isOff ? 'w-2.5 h-2.5 bg-primary block' : 'w-2.5 h-2.5 border border-border block';
+        onCard.querySelector('[data-radio-pip]').className = !isOff ? 'w-2.5 h-2.5 bg-primary block' : 'w-2.5 h-2.5 border border-border block';
+      }
+
+      document.querySelectorAll('input[name="campus"]').forEach(r => {
+        r.addEventListener('change', (e) => setCampus(e.target.value));
+      });
+
+      function setFrame(frame) {
+        frameBtns.forEach(b => {
+          const act = b.getAttribute('data-frame') === frame;
+          b.className = `px-2 py-0.5 font-label text-label-xs uppercase border ${act ? 'border-primary bg-surface-elevated text-on-surface' : 'border-border text-surface-secondary'}`;
+        });
+
+        errorBox.hidden = true;
+        companyInput.classList.remove('border-danger');
+        heading.textContent = frame === 'edit' ? 'EDIT APPLICATION' : 'NEW APPLICATION';
+        submitBtn.textContent = frame === 'edit' ? 'SAVE CHANGES' : 'ADD APPLICATION';
+
+        if (frame === 'empty') {
+          urlInput.value = '';
+          companyInput.value = '';
+          websiteInput.value = '';
+          stageSelect.value = 'Applied';
+          setCampus('OFF CAMPUS');
+          notesInput.value = '';
+        } else if (frame === 'filled') {
+          urlInput.value = 'https://stripe.com/jobs/listing/backend-engineer';
+          companyInput.value = 'Stripe';
+          websiteInput.value = 'stripe.com';
+          stageSelect.value = 'Applied';
+          setCampus('OFF CAMPUS');
+          notesInput.value = 'Submitted referral via alumni network; awaiting OA link.';
+        } else if (frame === 'warn') {
+          urlInput.value = 'https://boards.greenhouse.io/razorpay/jobs/49120';
+          companyInput.value = 'Razorpay';
+          websiteInput.value = '';
+          stageSelect.value = 'OA';
+          setCampus('ON CAMPUS');
+          notesInput.value = 'Greenhouse job board URL detected.';
+        } else if (frame === 'error') {
+          urlInput.value = 'https://linear.app/careers';
+          companyInput.value = '';
+          websiteInput.value = 'linear.app';
+          stageSelect.value = 'Applied';
+          companyInput.classList.add('border-danger');
+          errorBox.hidden = false;
+        } else if (frame === 'edit') {
+          urlInput.value = 'https://atlassian.com/company/careers';
+          companyInput.value = 'Atlassian';
+          websiteInput.value = 'atlassian.com';
+          stageSelect.value = 'TR2';
+          setCampus('ON CAMPUS');
+          notesInput.value = 'System design round: distributed rate limiter & Kafka consumer lag.';
+        }
+        updateCounter();
+        updatePreview();
+      }
+
+      frameBtns.forEach(b => b.addEventListener('click', () => setFrame(b.getAttribute('data-frame'))));
+      urlInput.addEventListener('input', updatePreview);
+      websiteInput.addEventListener('input', updatePreview);
+      notesInput.addEventListener('input', updateCounter);
+
+      document.getElementById('app-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!companyInput.value.trim()) {
+          errorBox.hidden = false;
+          companyInput.classList.add('border-danger');
+          return;
+        }
+        errorBox.hidden = true;
+        companyInput.classList.remove('border-danger');
+        const orig = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'SAVING';
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = orig;
+        }, 900);
+      });
+
+      updateCounter();
+      updatePreview();
+    })();
+  </script>
+
+
+</body></html>

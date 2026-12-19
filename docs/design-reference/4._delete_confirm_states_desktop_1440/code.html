@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAUNTLET — Delete Confirm &amp; States</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#080808',
+        'surface': '#111113',
+        'on-surface': '#F0F0F0',
+        'surface-elevated': '#18181C',
+        'on-surface-elevated': '#F0F0F0',
+        'surface-secondary': '#A0A0A8',
+        'surface-muted': '#818187',
+        'surface-disabled': '#3A3A40',
+        'border': '#2A2A30',
+        'divider': '#1E1E22',
+        'primary': '#AAFF00',
+        'on-primary': '#080808',
+        'primary-hover': '#C8FF47',
+        'primary-pressed': '#88CC00',
+        'danger': '#FF2D78',
+        'on-danger': '#080808',
+        'cyan': '#00E5FF',
+        'on-cyan': '#080808',
+        'avatar-lime': '#1A1F10',
+        'avatar-cyan': '#101E22',
+        'avatar-magenta': '#221018',
+        'avatar-violet': '#181424',
+        'avatar-amber': '#201B10',
+        'avatar-emerald': '#101E16',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'tag': '2px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'topbar': '52px',
+        'sidebar-left': '220px',
+        'sidebar-right': '280px',
+      },
+      fontFamily: {
+        'wordmark': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"IBM Plex Mono"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'wordmark-hero': ['96px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-hero-mobile': ['64px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-nav': ['22px', { lineHeight: '1', letterSpacing: '0.05em', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '1.7', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.55', letterSpacing: '0em', fontWeight: '400' }],
+        'section-label': ['12px', { lineHeight: '16px', letterSpacing: '0.2em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'hover-snap': '80ms',
+        'pip-pop': '120ms',
+        'surface-enter': '140ms',
+      },
+      transitionDelay: {
+        'hover-snap': '0ms',
+        'pip-pop': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-snap': 'ease-out',
+        'pip-pop': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes stepped-shimmer {
+      0% { opacity: 0.35; }
+      50% { opacity: 0.75; }
+      100% { opacity: 0.35; }
+    }
+    .skeleton-step {
+      animation: stepped-shimmer 1.2s steps(4, end) infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .skeleton-step { animation: none; opacity: 0.5; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body min-h-[1024px] relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-on-primary focus:px-gutter-md focus:py-gutter-xs focus:font-label focus:text-label-sm">
+    Skip to content
+  </a>
+
+  <svg class="fixed inset-0 w-full h-full pointer-events-none z-50 opacity-[0.035]" aria-hidden="true">
+    <filter id="gauntlet-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gauntlet-noise)"></rect>
+  </svg>
+
+  <!-- Top Bar -->
+  <header class="fixed top-0 inset-x-0 h-topbar bg-canvas border-b border-divider z-30">
+    <div class="max-w-[1280px] mx-auto h-full px-gutter-xl flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <span class="font-wordmark text-wordmark-nav text-on-surface tracking-wider">GAUNTLET<span class="text-primary">/</span></span>
+        <span class="text-surface-muted">/</span>
+        <span class="font-label text-label-sm uppercase text-surface-secondary">STATES</span>
+      </div>
+
+      <!-- State Switcher -->
+      <div role="tablist" aria-label="Application states" class="flex items-center gap-1.5">
+        <button type="button" data-state="delete" class="px-gutter-sm py-1 font-label text-label-xs uppercase border border-danger bg-surface-elevated text-on-surface">DELETE MODAL</button>
+        <button type="button" data-state="empty" class="px-gutter-sm py-1 font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-primary">EMPTY</button>
+        <button type="button" data-state="no-results" class="px-gutter-sm py-1 font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-primary">NO RESULTS</button>
+        <button type="button" data-state="loading" class="px-gutter-sm py-1 font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-primary">LOADING</button>
+        <button type="button" data-state="error" class="px-gutter-sm py-1 font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-danger">ERROR BANNER</button>
+        <button type="button" data-state="expired" class="px-gutter-sm py-1 font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-danger">SESSION EXPIRED</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="max-w-[1280px] mx-auto pt-[76px] pb-section px-gutter-xl">
+    <!-- 1. DELETE CONFIRM MODAL VIEW -->
+    <section id="view-delete" class="relative min-h-[680px]">
+      <div aria-hidden="true" class="opacity-30 pointer-events-none flex flex-col gap-gutter-md">
+        <div class="bg-surface border border-divider p-gutter-lg h-24"></div>
+        <div class="bg-surface border border-divider p-gutter-lg h-24"></div>
+        <div class="bg-surface border border-divider p-gutter-lg h-24"></div>
+      </div>
+
+      <div class="fixed inset-0 bg-canvas/75 z-40 flex items-center justify-center p-gutter-lg">
+        <div role="alertdialog" aria-modal="true" aria-labelledby="del-title" class="w-full max-w-[400px] bg-surface-elevated border border-border p-gutter-xl flex flex-col gap-gutter-lg">
+          <div>
+            <h1 id="del-title" class="font-headline text-headline-md text-on-surface mb-gutter-xs">Delete the Stripe application?</h1>
+            <p class="font-body text-body-sm text-surface-muted">This can&#39;t be undone.</p>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-md">
+            <button type="button" class="px-gutter-lg py-gutter-sm border border-border font-label text-label-sm uppercase text-surface-secondary hover:border-primary hover:text-on-surface">CANCEL</button>
+            <button type="button" class="px-gutter-lg py-gutter-sm bg-surface-elevated border border-danger text-danger font-label text-label-sm uppercase hover:bg-danger hover:text-on-danger shadow-[0_0_10px_rgba(255,45,120,0.35)]">DELETE</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EMPTY STATE -->
+    <section id="view-empty" hidden class="bg-surface border border-border p-section max-w-2xl mx-auto mt-section text-center flex flex-col items-center gap-gutter-lg">
+      <pre class="font-body text-body-sm text-surface-muted leading-tight select-none" aria-hidden="true">·  ·  ·  ·  ·  ·  ·
+·  ·  ·  ·  ·  ·  ·
+·  ·  ·  +  ·  ·  ·
+·  ·  ·  ·  ·  ·  ·
+·  ·  ·  ·  ·  ·  ·</pre>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface">nothing tracked yet.</h1>
+        <p class="font-body text-body-md text-surface-secondary">add your first application and the company logo shows up here.</p>
+      </div>
+      <button type="button" class="bg-primary text-on-primary font-label text-label-sm uppercase px-gutter-xl py-gutter-md border border-primary hover:bg-primary-hover shadow-[0_0_12px_rgba(170,255,0,0.4)]">
+        + ADD APPLICATION
+      </button>
+    </section>
+
+    <!-- 3. NO RESULTS STATE -->
+    <section id="view-no-results" hidden class="bg-surface border border-border p-section max-w-2xl mx-auto mt-section text-center flex flex-col items-center gap-gutter-md">
+      <h1 class="font-headline text-headline-lg text-on-surface">[ ] no matches.</h1>
+      <p class="font-body text-body-md text-surface-secondary">no applications match these filters.</p>
+      <button type="button" class="mt-gutter-sm px-gutter-lg py-gutter-sm border border-primary text-primary font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary">
+        CLEAR FILTERS
+      </button>
+    </section>
+
+    <!-- 4. LOADING SKELETONS (5 rows, stepped shimmer) -->
+    <section id="view-loading" hidden aria-label="Loading applications" class="max-w-3xl mx-auto flex flex-col gap-gutter-md">
+      <div class="bg-surface border border-divider p-gutter-lg flex items-center gap-gutter-md skeleton-step">
+        <div class="w-12 h-12 bg-surface-elevated border border-border shrink-0"></div>
+        <div class="flex-1 flex flex-col gap-2"><div class="h-4 w-40 bg-surface-elevated"></div><div class="h-3 w-64 bg-surface-elevated"></div></div>
+      </div>
+      <div class="bg-surface border border-divider p-gutter-lg flex items-center gap-gutter-md skeleton-step">
+        <div class="w-12 h-12 bg-surface-elevated border border-border shrink-0"></div>
+        <div class="flex-1 flex flex-col gap-2"><div class="h-4 w-48 bg-surface-elevated"></div><div class="h-3 w-56 bg-surface-elevated"></div></div>
+      </div>
+      <div class="bg-surface border border-divider p-gutter-lg flex items-center gap-gutter-md skeleton-step">
+        <div class="w-12 h-12 bg-surface-elevated border border-border shrink-0"></div>
+        <div class="flex-1 flex flex-col gap-2"><div class="h-4 w-36 bg-surface-elevated"></div><div class="h-3 w-72 bg-surface-elevated"></div></div>
+      </div>
+      <div class="bg-surface border border-divider p-gutter-lg flex items-center gap-gutter-md skeleton-step">
+        <div class="w-12 h-12 bg-surface-elevated border border-border shrink-0"></div>
+        <div class="flex-1 flex flex-col gap-2"><div class="h-4 w-44 bg-surface-elevated"></div><div class="h-3 w-60 bg-surface-elevated"></div></div>
+      </div>
+      <div class="bg-surface border border-divider p-gutter-lg flex items-center gap-gutter-md skeleton-step">
+        <div class="w-12 h-12 bg-surface-elevated border border-border shrink-0"></div>
+        <div class="flex-1 flex flex-col gap-2"><div class="h-4 w-52 bg-surface-elevated"></div><div class="h-3 w-64 bg-surface-elevated"></div></div>
+      </div>
+    </section>
+
+    <!-- 5. ERROR BANNER ABOVE LIST -->
+    <section id="view-error" hidden class="max-w-3xl mx-auto flex flex-col gap-gutter-lg">
+      <div role="alert" class="bg-surface-elevated border border-danger p-gutter-md flex items-center justify-between shadow-[0_0_10px_rgba(255,45,120,0.35)]">
+        <div class="flex items-center gap-gutter-sm">
+          <i class="ph ph-warning-octagon text-base text-danger" aria-hidden="true"></i>
+          <span class="font-body text-body-md text-on-surface">Request failed</span>
+        </div>
+        <button type="button" class="px-gutter-md py-1 border border-danger text-danger font-label text-label-sm uppercase hover:bg-danger hover:text-on-danger">RETRY</button>
+      </div>
+      <div class="bg-surface border border-divider p-gutter-lg h-24 opacity-50"></div>
+    </section>
+
+    <!-- 6. SESSION EXPIRED (Returned to Auth) -->
+    <section id="view-expired" hidden class="max-w-[420px] mx-auto mt-section bg-surface border border-border p-gutter-xl flex flex-col gap-gutter-lg">
+      <div role="alert" class="bg-surface-elevated border border-danger p-gutter-md flex items-center gap-gutter-sm">
+        <i class="ph ph-clock-countdown text-base text-danger" aria-hidden="true"></i>
+        <span class="font-body text-body-sm text-on-surface">Session expired. Sign in to continue.</span>
+      </div>
+      <h1 class="font-headline text-headline-lg text-on-surface">Sign in</h1>
+      <input type="email" placeholder="you@domain.com" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none">
+      <input type="password" placeholder="••••••••" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none">
+      <button type="button" class="w-full bg-primary text-on-primary font-label text-label-sm uppercase py-gutter-md border border-primary">SIGN IN</button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const btns = document.querySelectorAll('[data-state]');
+      const views = {
+        delete: document.getElementById('view-delete'),
+        empty: document.getElementById('view-empty'),
+        'no-results': document.getElementById('view-no-results'),
+        loading: document.getElementById('view-loading'),
+        error: document.getElementById('view-error'),
+        expired: document.getElementById('view-expired')
+      };
+
+      btns.forEach(b => {
+        b.addEventListener('click', () => {
+          const s = b.getAttribute('data-state');
+          Object.keys(views).forEach(k => { views[k].hidden = k !== s; });
+          btns.forEach(x => {
+            const act = x === b;
+            const isDanger = s === 'delete' || s === 'error' || s === 'expired';
+            x.className = `px-gutter-sm py-1 font-label text-label-xs uppercase border ${act ? (isDanger ? 'border-danger bg-surface-elevated text-on-surface' : 'border-primary bg-surface-elevated text-on-surface') : 'border-border text-surface-secondary'}`;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

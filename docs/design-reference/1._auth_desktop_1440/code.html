@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAUNTLET — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#080808',
+        'surface': '#111113',
+        'on-surface': '#F0F0F0',
+        'surface-elevated': '#18181C',
+        'on-surface-elevated': '#F0F0F0',
+        'surface-secondary': '#A0A0A8',
+        'surface-muted': '#818187',
+        'surface-disabled': '#3A3A40',
+        'border': '#2A2A30',
+        'divider': '#1E1E22',
+        'primary': '#AAFF00',
+        'on-primary': '#080808',
+        'primary-hover': '#C8FF47',
+        'primary-pressed': '#88CC00',
+        'danger': '#FF2D78',
+        'on-danger': '#080808',
+        'cyan': '#00E5FF',
+        'on-cyan': '#080808',
+        'avatar-lime': '#1A1F10',
+        'avatar-cyan': '#101E22',
+        'avatar-magenta': '#221018',
+        'avatar-violet': '#181424',
+        'avatar-amber': '#201B10',
+        'avatar-emerald': '#101E16',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'tag': '2px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'topbar': '52px',
+        'sidebar-left': '220px',
+        'sidebar-right': '280px',
+      },
+      fontFamily: {
+        'wordmark': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"IBM Plex Mono"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'wordmark-hero': ['96px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-hero-mobile': ['64px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-nav': ['22px', { lineHeight: '1', letterSpacing: '0.05em', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '1.7', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.55', letterSpacing: '0em', fontWeight: '400' }],
+        'section-label': ['12px', { lineHeight: '16px', letterSpacing: '0.2em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'hover-snap': '80ms',
+        'pip-pop': '120ms',
+        'surface-enter': '140ms',
+      },
+      transitionDelay: {
+        'hover-snap': '0ms',
+        'pip-pop': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-snap': 'ease-out',
+        'pip-pop': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .scanlines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(240, 240, 240, 0.04) 2px,
+        rgba(240, 240, 240, 0.04) 3px
+      );
+    }
+    .panel-enter {
+      animation: panel-slide-up 140ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @keyframes panel-slide-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel-enter { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #111113; }
+    ::-webkit-scrollbar-thumb { background: #2A2A30; }
+    ::-webkit-scrollbar-thumb:hover { background: #AAFF00; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body min-h-[1024px] relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-on-primary focus:px-gutter-md focus:py-gutter-xs focus:font-label focus:text-label-sm">
+    Skip to content
+  </a>
+
+  <!-- Fixed full-viewport fractal-noise grain overlay -->
+  <svg class="fixed inset-0 w-full h-full pointer-events-none z-50 opacity-[0.035]" aria-hidden="true">
+    <filter id="gauntlet-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gauntlet-noise)"></rect>
+  </svg>
+
+  <!-- Subtle state preview bar for inspecting Default / Loading / Error states -->
+  <div class="fixed top-gutter-lg right-gutter-xl z-40 flex items-center gap-gutter-xs bg-surface border border-border p-gutter-xs">
+    <span class="font-label text-label-xs uppercase text-surface-muted px-gutter-sm">STATE:</span>
+    <button type="button" data-state-btn="default" class="px-gutter-sm py-gutter-xs font-label text-label-xs uppercase border border-primary text-on-surface bg-surface-elevated transition-colors duration-hover-snap">DEFAULT</button>
+    <button type="button" data-state-btn="loading" class="px-gutter-sm py-gutter-xs font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-primary hover:text-on-surface transition-colors duration-hover-snap">LOADING</button>
+    <button type="button" data-state-btn="error" class="px-gutter-sm py-gutter-xs font-label text-label-xs uppercase border border-border text-surface-secondary hover:border-danger hover:text-danger transition-colors duration-hover-snap">ERROR</button>
+  </div>
+
+  <main id="main-content" class="min-h-[1024px] flex flex-col items-center justify-center px-gutter-xl py-section scanlines relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Hero Wordmark Block -->
+    <header class="text-center mb-section flex flex-col items-center gap-gutter-sm">
+      <h1 class="font-wordmark text-wordmark-hero text-on-surface tracking-wider select-none">
+        GAUNTLET<span class="text-primary">/</span>
+      </h1>
+      <p class="font-body text-body-md text-surface-secondary">
+        Track every round. Beat the pipeline.
+      </p>
+    </header>
+
+    <!-- Centered 420px Auth Panel -->
+    <section aria-labelledby="auth-heading" class="w-full max-w-[420px] bg-surface border border-border p-gutter-xl panel-enter">
+      <div class="flex items-center justify-between border-b border-divider pb-gutter-md mb-gutter-xl">
+        <h2 id="auth-heading" class="font-headline text-headline-lg text-on-surface">
+          Sign in
+        </h2>
+        <span class="font-label text-label-xs uppercase text-surface-muted">ACCESS</span>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="auth-error-banner" role="alert" hidden class="mb-gutter-lg bg-surface-elevated border border-danger p-gutter-md flex items-start gap-gutter-sm shadow-[0_0_10px_rgba(255,45,120,0.35)]">
+        <i class="ph ph-warning-octagon text-base text-danger shrink-0 mt-0.5" aria-hidden="true"></i>
+        <p id="auth-error-text" class="font-body text-body-sm text-on-surface">
+          Invalid email or password
+        </p>
+      </div>
+
+      <form id="auth-form" novalidate class="flex flex-col gap-gutter-lg">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-section-label uppercase text-surface-secondary">EMAIL</span>
+          <input id="auth-email" type="email" autocomplete="email" required placeholder="you@domain.com" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none placeholder:text-surface-muted focus:border-primary focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+        </label>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="auth-password" class="font-label text-section-label uppercase text-surface-secondary">PASSWORD</label>
+          <div class="relative flex items-center">
+            <input id="auth-password" type="password" autocomplete="current-password" required minlength="8" maxlength="72" placeholder="••••••••" class="w-full bg-canvas text-on-surface font-body text-body-md pl-gutter-md pr-10 py-gutter-sm border border-border rounded-none placeholder:text-surface-muted focus:border-primary focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+            <button id="toggle-password" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-2 w-7 h-7 inline-flex items-center justify-center text-surface-secondary hover:text-primary transition-colors duration-hover-snap focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+              <i id="toggle-password-icon" class="ph ph-eye text-base" aria-hidden="true"></i>
+            </button>
+          </div>
+          <span id="password-helper" hidden class="font-body text-body-sm text-surface-muted">
+            8 to 72 characters.
+          </span>
+        </div>
+
+        <button id="auth-submit-btn" type="submit" class="w-full mt-gutter-xs bg-primary text-on-primary font-label text-label-sm uppercase py-gutter-md px-gutter-lg border border-primary rounded-none transition-colors duration-hover-snap hover:bg-primary-hover active:bg-primary-pressed shadow-[0_0_12px_rgba(170,255,0,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+          SIGN IN
+        </button>
+      </form>
+
+      <footer class="mt-gutter-xl pt-gutter-lg border-t border-divider flex justify-center">
+        <button id="switch-mode-btn" type="button" class="font-label text-label-sm uppercase text-surface-secondary hover:text-primary transition-colors duration-hover-snap focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+          CREATE AN ACCOUNT
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('auth-form');
+      const heading = document.getElementById('auth-heading');
+      const emailInput = document.getElementById('auth-email');
+      const passwordInput = document.getElementById('auth-password');
+      const passwordHelper = document.getElementById('password-helper');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const switchBtn = document.getElementById('switch-mode-btn');
+      const togglePwBtn = document.getElementById('toggle-password');
+      const togglePwIcon = document.getElementById('toggle-password-icon');
+      const errorBanner = document.getElementById('auth-error-banner');
+      const errorText = document.getElementById('auth-error-text');
+      const stateBtns = document.querySelectorAll('[data-state-btn]');
+
+      let mode = 'signin';
+      let isLoading = false;
+
+      function setVisualState(state) {
+        stateBtns.forEach(btn => {
+          const active = btn.getAttribute('data-state-btn') === state;
+          btn.classList.toggle('border-primary', active && state !== 'error');
+          btn.classList.toggle('border-danger', active && state === 'error');
+          btn.classList.toggle('text-on-surface', active);
+          btn.classList.toggle('bg-surface-elevated', active);
+          btn.classList.toggle('border-border', !active);
+          btn.classList.toggle('text-surface-secondary', !active);
+        });
+
+        if (state === 'loading') {
+          isLoading = true;
+          errorBanner.hidden = true;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'PLEASE WAIT';
+          submitBtn.className = 'w-full mt-gutter-xs bg-surface-elevated text-surface-disabled font-label text-label-sm uppercase py-gutter-md px-gutter-lg border border-border rounded-none cursor-not-allowed';
+        } else if (state === 'error') {
+          isLoading = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = mode === 'signin' ? 'SIGN IN' : 'CREATE ACCOUNT';
+          submitBtn.className = 'w-full mt-gutter-xs bg-primary text-on-primary font-label text-label-sm uppercase py-gutter-md px-gutter-lg border border-primary rounded-none transition-colors duration-hover-snap hover:bg-primary-hover active:bg-primary-pressed shadow-[0_0_12px_rgba(170,255,0,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2';
+          errorText.textContent = 'Invalid email or password';
+          errorBanner.hidden = false;
+        } else {
+          isLoading = false;
+          errorBanner.hidden = true;
+          submitBtn.disabled = false;
+          submitBtn.textContent = mode === 'signin' ? 'SIGN IN' : 'CREATE ACCOUNT';
+          submitBtn.className = 'w-full mt-gutter-xs bg-primary text-on-primary font-label text-label-sm uppercase py-gutter-md px-gutter-lg border border-primary rounded-none transition-colors duration-hover-snap hover:bg-primary-hover active:bg-primary-pressed shadow-[0_0_12px_rgba(170,255,0,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2';
+        }
+      }
+
+      stateBtns.forEach(btn => {
+        btn.addEventListener('click', () => setVisualState(btn.getAttribute('data-state-btn')));
+      });
+
+      togglePwBtn.addEventListener('click', () => {
+        const isPw = passwordInput.type === 'password';
+        passwordInput.type = isPw ? 'text' : 'password';
+        togglePwBtn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+        togglePwBtn.setAttribute('aria-pressed', String(isPw));
+        togglePwIcon.className = isPw ? 'ph ph-eye-slash text-base text-primary' : 'ph ph-eye text-base';
+      });
+
+      switchBtn.addEventListener('click', () => {
+        mode = mode === 'signin' ? 'signup' : 'signin';
+        heading.textContent = mode === 'signin' ? 'Sign in' : 'Create account';
+        passwordHelper.hidden = mode === 'signin';
+        passwordInput.setAttribute('autocomplete', mode === 'signin' ? 'current-password' : 'new-password');
+        switchBtn.textContent = mode === 'signin' ? 'CREATE AN ACCOUNT' : 'I ALREADY HAVE AN ACCOUNT';
+        setVisualState('default');
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (isLoading) return;
+        const email = emailInput.value.trim();
+        const pw = passwordInput.value;
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          setVisualState('error');
+          errorText.textContent = 'Enter a valid email address';
+          emailInput.focus();
+          return;
+        }
+        if (pw.length < 8 || pw.length > 72) {
+          setVisualState('error');
+          errorText.textContent = mode === 'signin' ? 'Invalid email or password' : 'Password must be 8 to 72 characters';
+          passwordInput.focus();
+          return;
+        }
+        setVisualState('loading');
+        setTimeout(() => {
+          setVisualState('default');
+        }, 1200);
+      });
+    })();
+  </script>
+
+
+</body></html>

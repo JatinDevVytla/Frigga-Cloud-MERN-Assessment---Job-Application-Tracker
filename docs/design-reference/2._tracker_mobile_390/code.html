@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAUNTLET — Applications (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#080808',
+        'surface': '#111113',
+        'on-surface': '#F0F0F0',
+        'surface-elevated': '#18181C',
+        'on-surface-elevated': '#F0F0F0',
+        'surface-secondary': '#A0A0A8',
+        'surface-muted': '#818187',
+        'surface-disabled': '#3A3A40',
+        'border': '#2A2A30',
+        'divider': '#1E1E22',
+        'primary': '#AAFF00',
+        'on-primary': '#080808',
+        'primary-hover': '#C8FF47',
+        'primary-pressed': '#88CC00',
+        'danger': '#FF2D78',
+        'on-danger': '#080808',
+        'cyan': '#00E5FF',
+        'on-cyan': '#080808',
+        'avatar-lime': '#1A1F10',
+        'avatar-cyan': '#101E22',
+        'avatar-magenta': '#221018',
+        'avatar-violet': '#181424',
+        'avatar-amber': '#201B10',
+        'avatar-emerald': '#101E16',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'tag': '2px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'topbar': '52px',
+        'sidebar-left': '220px',
+        'sidebar-right': '280px',
+      },
+      fontFamily: {
+        'wordmark': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"IBM Plex Mono"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'wordmark-hero': ['96px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-hero-mobile': ['64px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-nav': ['22px', { lineHeight: '1', letterSpacing: '0.05em', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '1.7', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.55', letterSpacing: '0em', fontWeight: '400' }],
+        'section-label': ['12px', { lineHeight: '16px', letterSpacing: '0.2em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'hover-snap': '80ms',
+        'pip-pop': '120ms',
+        'surface-enter': '140ms',
+      },
+      transitionDelay: {
+        'hover-snap': '0ms',
+        'pip-pop': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-snap': 'ease-out',
+        'pip-pop': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body min-h-[884px] relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-on-primary focus:px-gutter-md focus:py-gutter-xs focus:font-label focus:text-label-sm">
+    Skip to content
+  </a>
+
+  <svg class="fixed inset-0 w-full h-full pointer-events-none z-50 opacity-[0.035]" aria-hidden="true">
+    <filter id="gauntlet-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gauntlet-noise)"></rect>
+  </svg>
+
+  <!-- Mobile Top Bar -->
+  <header class="fixed top-0 inset-x-0 bg-canvas border-b border-divider z-30">
+    <div class="h-topbar px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <span class="font-wordmark text-wordmark-nav text-on-surface tracking-wider shrink-0">
+        GAUNTLET<span class="text-primary">/</span>
+      </span>
+      <label class="relative flex items-center flex-1">
+        <span class="sr-only">Search companies</span>
+        <span aria-hidden="true" class="absolute left-2.5 text-surface-secondary pointer-events-none">
+          <i class="ph ph-magnifying-glass text-base"></i>
+        </span>
+        <input id="mobile-search" type="search" maxlength="100" placeholder="search companies..." class="w-full bg-surface text-on-surface font-body text-body-sm pl-8 pr-2 py-1 border border-border rounded-none placeholder:text-surface-muted focus:border-primary focus:ring-0">
+      </label>
+    </div>
+
+    <!-- Horizontally scrolling stage-tab strip -->
+    <nav aria-label="Stage tabs" class="border-t border-divider bg-canvas overflow-x-auto no-scrollbar">
+      <div id="mobile-stage-tabs" class="flex items-center px-gutter-lg gap-gutter-lg whitespace-nowrap"></div>
+    </nav>
+  </header>
+
+  <!-- Main single-column list -->
+  <main id="main-content" class="pt-[104px] pb-[84px] px-gutter-lg flex flex-col gap-gutter-md">
+    <div class="flex items-end justify-between pt-gutter-sm pb-gutter-xs border-b border-divider">
+      <div>
+        <p class="font-label text-section-label uppercase text-surface-muted">YOUR PIPELINE</p>
+        <h1 class="font-headline text-headline-lg text-on-surface">Applications</h1>
+      </div>
+      <span id="mobile-count" class="font-body text-body-sm text-surface-secondary tabular-nums">7 shown</span>
+    </div>
+
+    <div id="mobile-app-list" class="flex flex-col gap-gutter-md"></div>
+  </main>
+
+  <!-- Mobile Bottom Nav Bar -->
+  <nav aria-label="Bottom navigation" class="fixed bottom-0 inset-x-0 h-16 bg-surface border-t border-divider z-30 grid grid-cols-4 items-center px-gutter-sm">
+    <button type="button" class="flex flex-col items-center justify-center gap-1 text-primary">
+      <i class="ph ph-list-bullets text-xl" aria-hidden="true"></i>
+      <span class="font-label text-label-xs uppercase">TRACKER</span>
+    </button>
+    <button id="mobile-add-btn" type="button" aria-label="Add application" class="flex items-center justify-center">
+      <span class="w-10 h-10 bg-primary text-on-primary border border-primary flex items-center justify-center text-xl font-headline">+</span>
+    </button>
+    <button id="mobile-stages-btn" type="button" class="flex flex-col items-center justify-center gap-1 text-surface-secondary hover:text-primary">
+      <i class="ph ph-funnel text-xl" aria-hidden="true"></i>
+      <span class="font-label text-label-xs uppercase">STAGES</span>
+    </button>
+    <button type="button" class="flex flex-col items-center justify-center gap-1 text-surface-secondary hover:text-danger">
+      <i class="ph ph-sign-out text-xl" aria-hidden="true"></i>
+      <span class="font-label text-label-xs uppercase">SIGN OUT</span>
+    </button>
+  </nav>
+
+  <!-- Stages Bottom Sheet -->
+  <div id="stages-sheet-overlay" hidden class="fixed inset-0 bg-canvas/80 z-40 flex items-end">
+    <div role="dialog" aria-modal="true" aria-label="Stage and campus filters" class="w-full bg-surface-elevated border-t border-border p-gutter-lg max-h-[707px] overflow-y-auto flex flex-col gap-gutter-lg" data-stitch-vh="max-h-[707px]===max-h-[80vh]">
+      <div class="flex items-center justify-between border-b border-divider pb-gutter-sm">
+        <h2 class="font-headline text-headline-md uppercase text-on-surface">FILTERS</h2>
+        <button id="close-sheet-btn" type="button" aria-label="Close filters" class="w-8 h-8 inline-flex items-center justify-center border border-border text-surface-secondary">
+          <i class="ph ph-x text-base" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div>
+        <h3 class="font-label text-section-label uppercase text-surface-muted mb-gutter-sm">CAMPUS</h3>
+        <div id="sheet-campus-group" class="grid grid-cols-3 border border-border bg-surface">
+          <button type="button" data-campus="ALL" class="py-gutter-xs font-label text-label-xs uppercase border border-primary text-on-surface bg-surface-elevated">ALL</button>
+          <button type="button" data-campus="ON CAMPUS" class="py-gutter-xs font-label text-label-xs uppercase border border-transparent text-surface-secondary">ON</button>
+          <button type="button" data-campus="OFF CAMPUS" class="py-gutter-xs font-label text-label-xs uppercase border border-transparent text-surface-secondary">OFF</button>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-label text-section-label uppercase text-surface-muted mb-gutter-sm">STAGE</h3>
+        <div id="sheet-stage-list" class="grid grid-cols-2 gap-gutter-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STAGES = ['Applied', 'OA', 'TR1', 'TR2', 'TR3', 'HR Round', 'Offer', 'Rejected'];
+      const PIP_STAGES = ['Applied', 'OA', 'TR1', 'TR2', 'TR3', 'HR Round', 'Offer'];
+      const TAB_LABELS = { 'ALL': 'ALL', 'Applied': 'APPLIED', 'OA': 'OA', 'TR1': 'TR1', 'TR2': 'TR2', 'TR3': 'TR3', 'HR Round': 'HR', 'Offer': 'OFFER', 'Rejected': 'REJECTED' };
+
+      const apps = [
+        { id: 1, company: 'Stripe', host: 'careers.stripe.com', url: 'https://careers.stripe.com', campus: 'OFF CAMPUS', date: '18 DEC 2026', stage: 'Applied', note: 'Submitted referral via alumni network; awaiting OA link.', logoType: 'svg', svgBg: 'bg-avatar-violet', svgColor: 'text-on-surface', svgMark: 'S/' },
+        { id: 2, company: 'Razorpay', host: 'razorpay.com', url: 'https://razorpay.com/jobs', campus: 'ON CAMPUS', date: '15 DEC 2026', stage: 'OA', note: 'HackerRank 90-min assessment covering graph traversal, rate limiter design, and SQL window functions.', logoType: 'svg', svgBg: 'bg-avatar-cyan', svgColor: 'text-cyan', svgMark: 'R>' },
+        { id: 3, company: 'Zerodha', host: 'zerodha.com', url: 'https://zerodha.com/careers', campus: 'OFF CAMPUS', date: '12 DEC 2026', stage: 'TR1', note: '', logoType: 'letter', avatarBg: 'bg-avatar-emerald', avatarText: 'text-primary' },
+        { id: 4, company: 'Atlassian', host: 'atlassian.com', url: 'https://atlassian.com/company/careers', campus: 'ON CAMPUS', date: '09 DEC 2026', stage: 'TR2', note: 'System design round: distributed rate limiter & Kafka consumer lag.', logoType: 'svg', svgBg: 'bg-avatar-cyan', svgColor: 'text-on-surface', svgMark: 'A^' },
+        { id: 5, company: 'Swiggy', host: 'careers.swiggy.com', url: 'https://careers.swiggy.com', campus: 'ON CAMPUS', date: '04 DEC 2026', stage: 'HR Round', note: 'Comp & relocation discussion scheduled for Monday 11:00 IST.', logoType: 'letter', avatarBg: 'bg-avatar-amber', avatarText: 'text-on-surface' },
+        { id: 6, company: 'Linear', host: 'linear.app', url: 'https://linear.app/careers', campus: 'OFF CAMPUS', date: '28 NOV 2026', stage: 'Offer', note: 'Offer letter received — $145k base + equity, deadline 28 Dec.', logoType: 'svg', svgBg: 'bg-avatar-lime', svgColor: 'text-primary', svgMark: 'L//' },
+        { id: 7, company: 'CRED', host: 'careers.cred.club', url: 'https://careers.cred.club', campus: 'OFF CAMPUS', date: '21 NOV 2026', stage: 'Rejected', note: 'Eliminated after TR2 backend architecture deep-dive.', logoType: 'letter', avatarBg: 'bg-avatar-magenta', avatarText: 'text-danger' }
+      ];
+
+      let activeStage = 'ALL';
+      let activeCampus = 'ALL';
+      let searchQuery = '';
+
+      const tabsEl = document.getElementById('mobile-stage-tabs');
+      const listEl = document.getElementById('mobile-app-list');
+      const countEl = document.getElementById('mobile-count');
+
+      function renderTabs() {
+        const items = ['ALL', ...STAGES];
+        tabsEl.innerHTML = items.map(s => {
+          const act = activeStage === s;
+          return `
+            <button type="button" data-tab="${s}" class="py-2 font-label text-label-xs uppercase border-b-2 ${act ? 'border-primary text-on-surface' : 'border-transparent text-surface-secondary'}">
+              ${TAB_LABELS[s]}
+            </button>
+          `;
+        }).join('');
+        tabsEl.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            const v = b.getAttribute('data-tab');
+            activeStage = (activeStage === v && v !== 'ALL') ? 'ALL' : v;
+            render();
+          });
+        });
+      }
+
+      function renderRail(stage) {
+        if (stage === 'Rejected') {
+          return `<span class="inline-flex items-center px-gutter-sm py-0.5 bg-surface-elevated border border-danger rounded-tag font-label text-label-xs uppercase text-danger">REJECTED</span>`;
+        }
+        if (stage === 'Offer') {
+          const pips = PIP_STAGES.map(() => `<span class="w-2.5 h-2.5 bg-primary border border-primary inline-block"></span>`).join('');
+          return `<div class="flex items-center gap-gutter-sm"><div class="flex items-center gap-1">${pips}</div><span class="px-gutter-sm py-0.5 bg-primary rounded-tag font-label text-label-xs uppercase text-on-primary">OFFER</span></div>`;
+        }
+        const idx = PIP_STAGES.indexOf(stage);
+        const pips = PIP_STAGES.map((s, i) => {
+          if (i < idx) return `<span class="w-2.5 h-2.5 bg-primary border border-primary inline-block"></span>`;
+          if (i === idx) return `<span class="w-3.5 h-3.5 bg-canvas border-2 border-primary inline-block shadow-[0_0_12px_rgba(170,255,0,0.4)]"></span>`;
+          return `<span class="w-2.5 h-2.5 bg-canvas border border-border inline-block"></span>`;
+        }).join('');
+        return `<div class="flex items-center gap-gutter-sm"><div class="flex items-center gap-1">${pips}</div><span class="font-label text-label-xs uppercase text-cyan">${stage.toUpperCase()}</span></div>`;
+      }
+
+      function render() {
+        renderTabs();
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = apps.filter(a => {
+          if (activeStage !== 'ALL' && a.stage !== activeStage) return false;
+          if (activeCampus !== 'ALL' && a.campus !== activeCampus) return false;
+          if (q && !a.company.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        countEl.textContent = `${filtered.length} shown`;
+
+        listEl.innerHTML = filtered.map(a => {
+          const logoHtml = a.logoType === 'svg'
+            ? `<div class="w-12 h-12 shrink-0 ${a.svgBg} border border-border flex items-center justify-center font-headline text-headline-sm ${a.svgColor}" aria-hidden="true">${a.svgMark}</div>`
+            : `<div class="w-12 h-12 shrink-0 ${a.avatarBg} border border-border flex items-center justify-center font-headline text-headline-md ${a.avatarText}" aria-hidden="true">${a.company.charAt(0).toUpperCase()}</div>`;
+
+          return `
+            <article class="bg-surface border border-divider p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                ${logoHtml}
+                <div class="min-w-0 flex-1 flex flex-col gap-1">
+                  <h2 class="font-headline text-headline-sm text-on-surface truncate">${a.company}</h2>
+                  <a href="${a.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-body text-body-sm text-cyan">
+                    <span>${a.host}</span>
+                    <i class="ph ph-arrow-up-right text-sm" aria-hidden="true"></i>
+                  </a>
+                  <div class="flex flex-wrap items-center gap-gutter-xs pt-0.5">
+                    <span class="px-gutter-xs py-0.5 bg-surface-elevated border border-border rounded-tag font-label text-label-xs uppercase text-surface-secondary">${a.campus}</span>
+                    <span class="font-body text-label-xs uppercase text-surface-muted tabular-nums">APPLIED ${a.date}</span>
+                  </div>
+                </div>
+              </div>
+
+              ${a.note ? `<p class="font-body text-body-sm text-surface-secondary line-clamp-2">${a.note}</p>` : ''}
+
+              <div class="pt-gutter-xs border-t border-divider">
+                ${renderRail(a.stage)}
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+                <select aria-label="Stage for ${a.company}" data-m-stage="${a.id}" class="w-full bg-canvas text-on-surface font-body text-body-sm py-1.5 px-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0">
+                  ${STAGES.map(s => `<option value="${s}" ${s === a.stage ? 'selected' : ''}>${s}</option>`).join('')}
+                </select>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <button type="button" class="inline-flex items-center justify-center gap-1 py-1.5 border border-border font-label text-label-xs uppercase text-surface-secondary">
+                    <i class="ph ph-pencil-simple text-sm" aria-hidden="true"></i>
+                    <span>EDIT</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center justify-center gap-1 py-1.5 border border-border font-label text-label-xs uppercase text-surface-secondary hover:border-danger hover:text-danger">
+                    <i class="ph ph-trash text-sm" aria-hidden="true"></i>
+                    <span>DELETE</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-m-stage]').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            const id = Number(sel.getAttribute('data-m-stage'));
+            const item = apps.find(x => x.id === id);
+            if (item) { item.stage = e.target.value; render(); }
+          });
+        });
+      }
+
+      document.getElementById('mobile-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        render();
+      });
+
+      const sheetOverlay = document.getElementById('stages-sheet-overlay');
+      const sheetStageList = document.getElementById('sheet-stage-list');
+      document.getElementById('mobile-stages-btn').addEventListener('click', () => {
+        sheetStageList.innerHTML = ['ALL', ...STAGES].map(s => {
+          const act = activeStage === s;
+          return `<button type="button" data-sheet-stage="${s}" class="py-gutter-xs px-gutter-sm border font-label text-label-xs uppercase text-left ${act ? 'border-primary text-on-surface bg-surface' : 'border-border text-surface-secondary'}">${s.toUpperCase()}</button>`;
+        }).join('');
+        sheetStageList.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            activeStage = b.getAttribute('data-sheet-stage');
+            sheetOverlay.hidden = true;
+            render();
+          });
+        });
+        sheetOverlay.hidden = false;
+      });
+      document.getElementById('close-sheet-btn').addEventListener('click', () => { sheetOverlay.hidden = true; });
+      document.querySelectorAll('#sheet-campus-group button').forEach(b => {
+        b.addEventListener('click', () => {
+          activeCampus = b.getAttribute('data-campus');
+          document.querySelectorAll('#sheet-campus-group button').forEach(x => {
+            const a = x.getAttribute('data-campus') === activeCampus;
+            x.className = `py-gutter-xs font-label text-label-xs uppercase ${a ? 'border border-primary text-on-surface bg-surface-elevated' : 'border border-transparent text-surface-secondary'}`;
+          });
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

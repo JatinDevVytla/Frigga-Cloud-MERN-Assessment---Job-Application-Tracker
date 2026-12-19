@@ -1,0 +1,840 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAUNTLET — Applications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#080808',
+        'surface': '#111113',
+        'on-surface': '#F0F0F0',
+        'surface-elevated': '#18181C',
+        'on-surface-elevated': '#F0F0F0',
+        'surface-secondary': '#A0A0A8',
+        'surface-muted': '#818187',
+        'surface-disabled': '#3A3A40',
+        'border': '#2A2A30',
+        'divider': '#1E1E22',
+        'primary': '#AAFF00',
+        'on-primary': '#080808',
+        'primary-hover': '#C8FF47',
+        'primary-pressed': '#88CC00',
+        'danger': '#FF2D78',
+        'on-danger': '#080808',
+        'cyan': '#00E5FF',
+        'on-cyan': '#080808',
+        'avatar-lime': '#1A1F10',
+        'avatar-cyan': '#101E22',
+        'avatar-magenta': '#221018',
+        'avatar-violet': '#181424',
+        'avatar-amber': '#201B10',
+        'avatar-emerald': '#101E16',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'tag': '2px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'topbar': '52px',
+        'sidebar-left': '220px',
+        'sidebar-right': '280px',
+      },
+      fontFamily: {
+        'wordmark': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"IBM Plex Mono"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'wordmark-hero': ['96px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-hero-mobile': ['64px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-nav': ['22px', { lineHeight: '1', letterSpacing: '0.05em', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '1.7', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.55', letterSpacing: '0em', fontWeight: '400' }],
+        'section-label': ['12px', { lineHeight: '16px', letterSpacing: '0.2em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'hover-snap': '80ms',
+        'pip-pop': '120ms',
+        'surface-enter': '140ms',
+      },
+      transitionDelay: {
+        'hover-snap': '0ms',
+        'pip-pop': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-snap': 'ease-out',
+        'pip-pop': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    @keyframes pip-pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .animate-pip-pop { animation: pip-pop 120ms cubic-bezier(0.2, 0, 0, 1); }
+    .panel-enter { animation: panel-slide-up 140ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @keyframes panel-slide-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-pip-pop, .panel-enter { animation: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #111113; }
+    ::-webkit-scrollbar-thumb { background: #2A2A30; }
+    ::-webkit-scrollbar-thumb:hover { background: #AAFF00; }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body min-h-[1024px] relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-on-primary focus:px-gutter-md focus:py-gutter-xs focus:font-label focus:text-label-sm">
+    Skip to content
+  </a>
+
+  <!-- Fixed full-viewport fractal-noise grain overlay -->
+  <svg class="fixed inset-0 w-full h-full pointer-events-none z-50 opacity-[0.035]" aria-hidden="true">
+    <filter id="gauntlet-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gauntlet-noise)"></rect>
+  </svg>
+
+  <!-- TOP BAR: 52px fixed, #080808, border-bottom 1px #1E1E22, no blur -->
+  <header class="fixed top-0 inset-x-0 h-topbar bg-canvas border-b border-divider z-30">
+    <div class="max-w-[1280px] mx-auto h-full px-gutter-xl grid grid-cols-[auto_1fr_auto] items-center gap-gutter-xl">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#main-content" class="font-wordmark text-wordmark-nav text-on-surface tracking-wider">
+          GAUNTLET<span class="text-primary">/</span>
+        </a>
+        <span class="text-surface-muted font-body text-body-sm" aria-hidden="true">/</span>
+        <span class="font-label text-label-sm uppercase text-surface-secondary">APPLICATIONS</span>
+      </div>
+
+      <!-- Search input -->
+      <div class="w-full max-w-xl mx-auto">
+        <label class="relative flex items-center w-full">
+          <span class="sr-only">Search companies</span>
+          <span aria-hidden="true" class="absolute left-gutter-md text-surface-secondary pointer-events-none">
+            <i class="ph ph-magnifying-glass text-base"></i>
+          </span>
+          <input id="search-input" type="search" maxlength="100" placeholder="search companies..." class="w-full bg-surface text-on-surface font-body text-body-md pl-9 pr-gutter-md py-1.5 border border-border rounded-none placeholder:text-surface-muted focus:border-primary focus:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+        </label>
+      </div>
+
+      <!-- Right actions: + ADD & Avatar dropdown -->
+      <div class="flex items-center gap-gutter-md relative">
+        <button id="top-add-btn" type="button" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary font-label text-label-sm uppercase px-gutter-md py-1.5 border border-primary rounded-none transition-colors duration-hover-snap hover:bg-primary-hover active:bg-primary-pressed focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+          <span aria-hidden="true">+</span>
+          <span>ADD</span>
+        </button>
+
+        <div class="relative">
+          <button id="avatar-menu-btn" type="button" aria-label="Account menu" aria-expanded="false" aria-controls="avatar-dropdown" class="inline-flex items-center gap-gutter-xs p-gutter-xs border border-border bg-surface hover:border-primary transition-colors duration-hover-snap focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2">
+            <span class="w-5 h-5 bg-surface-elevated border border-border flex items-center justify-center font-headline text-label-sm text-primary">A</span>
+            <i class="ph ph-caret-down text-xs text-surface-secondary" aria-hidden="true"></i>
+          </button>
+
+          <div id="avatar-dropdown" hidden class="absolute right-0 mt-gutter-xs w-56 bg-surface-elevated border border-border p-gutter-sm z-40 panel-enter">
+            <p class="font-body text-body-sm text-surface-muted px-gutter-sm py-gutter-xs border-b border-divider truncate">
+              arjun@iitb.ac.in
+            </p>
+            <button id="sign-out-btn" type="button" class="w-full text-left font-label text-label-sm uppercase text-on-surface hover:text-danger px-gutter-sm py-gutter-sm mt-gutter-xs flex items-center gap-gutter-sm transition-colors duration-hover-snap">
+              <i class="ph ph-sign-out text-base" aria-hidden="true"></i>
+              <span>SIGN OUT</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN 12-COL SHELL -->
+  <div class="max-w-[1280px] mx-auto pt-[76px] pb-section px-gutter-xl grid grid-cols-1 lg:grid-cols-[220px_1fr_280px] gap-gutter-xl items-start">
+
+    <!-- LEFT SIDEBAR (220px): Stage filters + Campus toggle -->
+    <aside aria-label="Filters" class="flex flex-col gap-gutter-xl">
+      <div>
+        <h2 class="font-label text-section-label uppercase text-surface-muted mb-gutter-md">STAGE</h2>
+        <ul id="stage-filter-list" class="flex flex-col gap-0.5"></ul>
+      </div>
+
+      <div class="border-t border-divider pt-gutter-lg">
+        <h2 class="font-label text-section-label uppercase text-surface-muted mb-gutter-md">CAMPUS</h2>
+        <div id="campus-filter-group" role="group" aria-label="Campus filter" class="grid grid-cols-3 border border-border bg-surface">
+          <button type="button" data-campus="ALL" class="py-gutter-xs px-1 font-label text-label-xs uppercase border border-primary bg-surface-elevated text-on-surface transition-colors duration-hover-snap">ALL</button>
+          <button type="button" data-campus="ON CAMPUS" class="py-gutter-xs px-1 font-label text-label-xs uppercase border border-transparent text-surface-secondary hover:text-on-surface transition-colors duration-hover-snap">ON</button>
+          <button type="button" data-campus="OFF CAMPUS" class="py-gutter-xs px-1 font-label text-label-xs uppercase border border-transparent text-surface-secondary hover:text-on-surface transition-colors duration-hover-snap">OFF</button>
+        </div>
+      </div>
+
+      <button id="clear-filters-btn" type="button" hidden class="w-full py-gutter-xs px-gutter-md border border-border font-label text-label-sm uppercase text-surface-secondary hover:border-primary hover:text-primary transition-colors duration-hover-snap">
+        CLEAR FILTERS
+      </button>
+    </aside>
+
+    <!-- CENTER: Application List -->
+    <main id="main-content" class="min-w-0 flex flex-col gap-gutter-lg">
+      <header class="flex items-end justify-between border-b border-divider pb-gutter-md">
+        <div>
+          <p class="font-label text-section-label uppercase text-surface-muted mb-gutter-xs">YOUR PIPELINE</p>
+          <h1 class="font-headline text-headline-lg text-on-surface">Applications</h1>
+        </div>
+        <span id="visible-count-label" class="font-body text-body-sm text-surface-secondary tabular-nums">7 shown</span>
+      </header>
+
+      <div id="application-list" class="flex flex-col gap-gutter-md"></div>
+
+      <!-- Pagination Footer -->
+      <nav aria-label="Pagination" class="pt-gutter-md border-t border-divider flex items-center justify-between">
+        <button id="prev-page-btn" type="button" disabled class="px-gutter-md py-gutter-xs border border-border font-label text-label-sm uppercase text-surface-disabled cursor-not-allowed">
+          ◄ PREV
+        </button>
+        <span id="page-indicator" class="font-body text-body-sm text-surface-secondary tabular-nums">PAGE 1 OF 3</span>
+        <button id="next-page-btn" type="button" class="px-gutter-md py-gutter-xs border border-border font-label text-label-sm uppercase text-surface-secondary hover:border-primary hover:text-primary transition-colors duration-hover-snap">
+          NEXT ►
+        </button>
+      </nav>
+    </main>
+
+    <!-- RIGHT SIDEBAR (280px): Read-only Pipeline Summary -->
+    <aside aria-label="Pipeline summary" class="bg-surface border border-border p-gutter-lg flex flex-col gap-gutter-xl">
+      <div>
+        <h2 class="font-label text-section-label uppercase text-surface-muted mb-gutter-md">PIPELINE SUMMARY</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="bg-canvas border border-divider p-gutter-md">
+            <span class="font-label text-label-xs uppercase text-surface-muted block mb-gutter-xs">TOTAL TRACKED</span>
+            <span id="sum-total" class="font-body text-headline-lg text-on-surface tabular-nums">7</span>
+          </div>
+          <div class="bg-canvas border border-divider p-gutter-md">
+            <span class="font-label text-label-xs uppercase text-surface-muted block mb-gutter-xs">IN PROGRESS</span>
+            <span id="sum-progress" class="font-body text-headline-lg text-on-surface tabular-nums">5</span>
+          </div>
+          <div class="bg-canvas border border-divider p-gutter-md">
+            <span class="font-label text-label-xs uppercase text-surface-muted block mb-gutter-xs">OFFERS</span>
+            <span id="sum-offers" class="font-body text-headline-lg text-primary tabular-nums">1</span>
+          </div>
+          <div class="bg-canvas border border-divider p-gutter-md">
+            <span class="font-label text-label-xs uppercase text-surface-muted block mb-gutter-xs">REJECTED</span>
+            <span id="sum-rejected" class="font-body text-headline-lg text-danger tabular-nums">1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-divider pt-gutter-lg">
+        <h3 class="font-label text-section-label uppercase text-surface-muted mb-gutter-md">STAGE BREAKDOWN</h3>
+        <div id="stage-breakdown" class="flex flex-col gap-gutter-sm"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Slide-in Add Panel (hidden by default, opens on + ADD) -->
+  <div id="add-drawer-overlay" hidden class="fixed inset-0 bg-canvas/80 z-40 flex justify-end">
+    <div role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="w-full max-w-[480px] bg-surface-elevated border-l border-border h-full p-gutter-xl overflow-y-auto panel-enter flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between border-b border-divider pb-gutter-md">
+        <h2 id="drawer-title" class="font-headline text-headline-md uppercase text-on-surface">NEW APPLICATION</h2>
+        <button id="close-drawer-btn" type="button" aria-label="Close panel" class="w-8 h-8 inline-flex items-center justify-center border border-border text-surface-secondary hover:border-primary hover:text-primary">
+          <i class="ph ph-x text-base" aria-hidden="true"></i>
+        </button>
+      </header>
+      <form id="add-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-section-label uppercase text-surface-secondary">JOB DESCRIPTION LINK</span>
+          <input id="add-url" type="url" required placeholder="https://" maxlength="2048" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-section-label uppercase text-surface-secondary">COMPANY</span>
+          <input id="add-company" type="text" required maxlength="100" placeholder="Vercel" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-section-label uppercase text-surface-secondary">STAGE</span>
+            <select id="add-stage" class="w-full bg-canvas text-on-surface font-body text-body-sm px-gutter-sm py-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0">
+              <option value="Applied">Applied</option>
+              <option value="OA">OA</option>
+              <option value="TR1">TR1</option>
+              <option value="TR2">TR2</option>
+              <option value="TR3">TR3</option>
+              <option value="HR Round">HR Round</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-section-label uppercase text-surface-secondary">CAMPUS</span>
+            <select id="add-campus" class="w-full bg-canvas text-on-surface font-body text-body-sm px-gutter-sm py-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0">
+              <option value="OFF CAMPUS">OFF CAMPUS</option>
+              <option value="ON CAMPUS">ON CAMPUS</option>
+            </select>
+          </label>
+        </div>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-section-label uppercase text-surface-secondary">NOTES</span>
+          <textarea id="add-notes" rows="3" maxlength="1000" placeholder="Optional pipeline notes..." class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0"></textarea>
+        </label>
+        <div class="flex flex-col gap-gutter-sm mt-gutter-md">
+          <button type="submit" class="w-full bg-primary text-on-primary font-label text-label-sm uppercase py-gutter-md border border-primary hover:bg-primary-hover">ADD APPLICATION</button>
+          <button id="cancel-drawer-btn" type="button" class="w-full py-gutter-sm border border-border font-label text-label-sm uppercase text-surface-secondary hover:border-primary hover:text-on-surface">CANCEL</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="delete-modal-overlay" hidden class="fixed inset-0 bg-canvas/80 z-50 flex items-center justify-center p-gutter-lg">
+    <div role="alertdialog" aria-modal="true" aria-labelledby="delete-modal-title" class="w-full max-w-[400px] bg-surface-elevated border border-border p-gutter-xl panel-enter flex flex-col gap-gutter-lg">
+      <div>
+        <h2 id="delete-modal-title" class="font-headline text-headline-md text-on-surface mb-gutter-xs">Delete the Stripe application?</h2>
+        <p class="font-body text-body-sm text-surface-muted">This can&#39;t be undone.</p>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-md">
+        <button id="cancel-delete-btn" type="button" class="px-gutter-lg py-gutter-sm border border-border font-label text-label-sm uppercase text-surface-secondary hover:border-primary hover:text-on-surface">CANCEL</button>
+        <button id="confirm-delete-btn" type="button" class="px-gutter-lg py-gutter-sm border border-danger text-danger font-label text-label-sm uppercase hover:bg-danger hover:text-on-danger">DELETE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STAGES = ['Applied', 'OA', 'TR1', 'TR2', 'TR3', 'HR Round', 'Offer', 'Rejected'];
+      const PIP_STAGES = ['Applied', 'OA', 'TR1', 'TR2', 'TR3', 'HR Round', 'Offer'];
+
+      let apps = [
+        {
+          id: 1,
+          company: 'Stripe',
+          host: 'careers.stripe.com',
+          url: 'https://careers.stripe.com/jobs/backend-new-grad',
+          campus: 'OFF CAMPUS',
+          date: '18 DEC 2026',
+          stage: 'Applied',
+          note: 'Submitted referral via alumni network; awaiting OA link.',
+          logoType: 'svg',
+          svgBg: 'bg-avatar-violet',
+          svgColor: 'text-on-surface',
+          svgMark: 'S/'
+        },
+        {
+          id: 2,
+          company: 'Razorpay',
+          host: 'razorpay.com',
+          url: 'https://razorpay.com/jobs/sde-1',
+          campus: 'ON CAMPUS',
+          date: '15 DEC 2026',
+          stage: 'OA',
+          note: 'HackerRank 90-min assessment covering graph traversal, rate limiter design, and SQL window functions. Completed 3/3 test cases before timeout and submitted clean edge-case coverage.',
+          logoType: 'svg',
+          svgBg: 'bg-avatar-cyan',
+          svgColor: 'text-cyan',
+          svgMark: 'R>'
+        },
+        {
+          id: 3,
+          company: 'Zerodha',
+          host: 'zerodha.com',
+          url: 'https://zerodha.com/careers',
+          campus: 'OFF CAMPUS',
+          date: '12 DEC 2026',
+          stage: 'TR1',
+          note: '',
+          logoType: 'letter',
+          avatarBg: 'bg-avatar-emerald',
+          avatarText: 'text-primary'
+        },
+        {
+          id: 4,
+          company: 'Atlassian',
+          host: 'atlassian.com',
+          url: 'https://atlassian.com/company/careers',
+          campus: 'ON CAMPUS',
+          date: '09 DEC 2026',
+          stage: 'TR2',
+          note: 'System design round: distributed rate limiter & Kafka consumer lag.',
+          logoType: 'svg',
+          svgBg: 'bg-avatar-cyan',
+          svgColor: 'text-on-surface',
+          svgMark: 'A^'
+        },
+        {
+          id: 5,
+          company: 'Swiggy',
+          host: 'careers.swiggy.com',
+          url: 'https://careers.swiggy.com',
+          campus: 'ON CAMPUS',
+          date: '04 DEC 2026',
+          stage: 'HR Round',
+          note: 'Comp & relocation discussion scheduled for Monday 11:00 IST.',
+          logoType: 'letter',
+          avatarBg: 'bg-avatar-amber',
+          avatarText: 'text-on-surface'
+        },
+        {
+          id: 6,
+          company: 'Linear',
+          host: 'linear.app',
+          url: 'https://linear.app/careers',
+          campus: 'OFF CAMPUS',
+          date: '28 NOV 2026',
+          stage: 'Offer',
+          note: 'Offer letter received — $145k base + equity, deadline 28 Dec.',
+          logoType: 'svg',
+          svgBg: 'bg-avatar-lime',
+          svgColor: 'text-primary',
+          svgMark: 'L//'
+        },
+        {
+          id: 7,
+          company: 'CRED',
+          host: 'careers.cred.club',
+          url: 'https://careers.cred.club',
+          campus: 'OFF CAMPUS',
+          date: '21 NOV 2026',
+          stage: 'Rejected',
+          note: 'Eliminated after TR2 backend architecture deep-dive.',
+          logoType: 'letter',
+          avatarBg: 'bg-avatar-magenta',
+          avatarText: 'text-danger'
+        }
+      ];
+
+      let activeStage = 'ALL';
+      let activeCampus = 'ALL';
+      let searchQuery = '';
+      let editingId = null;
+      let pendingDeleteId = null;
+      let searchTimer = null;
+
+      const stageFilterList = document.getElementById('stage-filter-list');
+      const campusBtns = document.querySelectorAll('#campus-filter-group button');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const appList = document.getElementById('application-list');
+      const visibleCountLabel = document.getElementById('visible-count-label');
+      const searchInput = document.getElementById('search-input');
+
+      const sumTotal = document.getElementById('sum-total');
+      const sumProgress = document.getElementById('sum-progress');
+      const sumOffers = document.getElementById('sum-offers');
+      const sumRejected = document.getElementById('sum-rejected');
+      const stageBreakdown = document.getElementById('stage-breakdown');
+
+      function renderSidebar() {
+        const counts = { ALL: apps.length };
+        STAGES.forEach(s => { counts[s] = apps.filter(a => a.stage === s).length; });
+
+        const items = ['ALL', ...STAGES];
+        stageFilterList.innerHTML = items.map(stage => {
+          const isActive = activeStage === stage;
+          const label = stage.toUpperCase();
+          const count = counts[stage] || 0;
+          let countClass = 'text-surface-muted';
+          if (isActive) countClass = 'text-primary';
+          else if (stage === 'Offer') countClass = 'text-primary';
+          else if (stage === 'Rejected') countClass = 'text-danger';
+
+          return `
+            <li>
+              <button
+                type="button"
+                data-stage-filter="${stage}"
+                class="w-full flex items-center justify-between py-1.5 px-gutter-sm font-label text-label-md transition-colors duration-hover-snap ${isActive ? 'border-l-[3px] border-l-primary text-on-surface bg-surface' : 'border-l-[3px] border-l-transparent text-surface-secondary hover:text-on-surface'}"
+              >
+                <span>${label}</span>
+                <span class="font-body text-body-sm tabular-nums ${countClass}">${count}</span>
+              </button>
+            </li>
+          `;
+        }).join('');
+
+        stageFilterList.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-stage-filter');
+            activeStage = (activeStage === val && val !== 'ALL') ? 'ALL' : val;
+            renderAll();
+          });
+        });
+
+        campusBtns.forEach(btn => {
+          const isAct = btn.getAttribute('data-campus') === activeCampus;
+          btn.className = `py-gutter-xs px-1 font-label text-label-xs uppercase transition-colors duration-hover-snap ${isAct ? 'border border-primary bg-surface-elevated text-on-surface' : 'border border-transparent text-surface-secondary hover:text-on-surface'}`;
+        });
+
+        const hasFilter = activeStage !== 'ALL' || activeCampus !== 'ALL' || searchQuery.trim() !== '';
+        clearFiltersBtn.hidden = !hasFilter;
+
+        // Summary
+        const total = apps.length;
+        const offers = counts['Offer'] || 0;
+        const rejected = counts['Rejected'] || 0;
+        const inProgress = total - offers - rejected;
+        sumTotal.textContent = total;
+        sumProgress.textContent = inProgress;
+        sumOffers.textContent = offers;
+        sumRejected.textContent = rejected;
+
+        const maxCount = Math.max(1, ...STAGES.map(s => counts[s] || 0));
+        stageBreakdown.innerHTML = STAGES.map(s => {
+          const c = counts[s] || 0;
+          const pct = Math.round((c / maxCount) * 100);
+          const barColor = s === 'Rejected' ? 'bg-danger' : 'bg-primary';
+          const countColor = s === 'Rejected' ? 'text-danger' : (s === 'Offer' ? 'text-primary' : 'text-surface-secondary');
+          return `
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-xs uppercase text-surface-secondary">${s.toUpperCase()}</span>
+                <span class="font-body text-label-xs tabular-nums ${countColor}">${c}</span>
+              </div>
+              <div class="w-full h-1.5 bg-border">
+                <div class="h-full ${barColor}" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderStageRail(stage, animateId, rowId) {
+        if (stage === 'Rejected') {
+          return `
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center px-gutter-sm py-0.5 bg-surface-elevated border border-danger rounded-tag font-label text-label-xs uppercase text-danger">REJECTED</span>
+            </div>
+          `;
+        }
+        if (stage === 'Offer') {
+          const pips = PIP_STAGES.map(() => `<span class="w-2.5 h-2.5 bg-primary border border-primary inline-block"></span>`).join('');
+          return `
+            <div class="flex items-center gap-gutter-sm">
+              <div class="flex items-center gap-1" aria-hidden="true">${pips}</div>
+              <span class="inline-flex items-center px-gutter-sm py-0.5 bg-primary border border-primary rounded-tag font-label text-label-xs uppercase text-on-primary">OFFER</span>
+            </div>
+          `;
+        }
+        const idx = PIP_STAGES.indexOf(stage);
+        const pips = PIP_STAGES.map((s, i) => {
+          const popClass = (animateId === rowId && i === idx) ? 'animate-pip-pop' : '';
+          if (i < idx) {
+            return `<span class="w-2.5 h-2.5 bg-primary border border-primary inline-block" title="${s}"></span>`;
+          }
+          if (i === idx) {
+            return `<span class="w-3.5 h-3.5 bg-canvas border-2 border-primary inline-block shadow-[0_0_12px_rgba(170,255,0,0.4)] ${popClass}" title="${s}"></span>`;
+          }
+          return `<span class="w-2.5 h-2.5 bg-canvas border border-border inline-block" title="${s}"></span>`;
+        }).join('');
+
+        return `
+          <div class="flex items-center gap-gutter-sm">
+            <div class="flex items-center gap-1" aria-hidden="true">${pips}</div>
+            <span class="font-label text-label-xs uppercase text-cyan">${stage.toUpperCase()}</span>
+          </div>
+        `;
+      }
+
+      function renderRows(animateId = null) {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = apps.filter(a => {
+          if (activeStage !== 'ALL' && a.stage !== activeStage) return false;
+          if (activeCampus !== 'ALL' && a.campus !== activeCampus) return false;
+          if (q && !a.company.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        visibleCountLabel.textContent = `${filtered.length} shown`;
+
+        if (filtered.length === 0) {
+          appList.innerHTML = `
+            <div class="bg-surface border border-border p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+              <p class="font-headline text-headline-md text-on-surface">[ ] no matches.</p>
+              <p class="font-body text-body-sm text-surface-secondary">no applications match these filters.</p>
+              <button id="empty-clear-btn" type="button" class="px-gutter-lg py-gutter-sm border border-primary text-primary font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary">CLEAR FILTERS</button>
+            </div>
+          `;
+          document.getElementById('empty-clear-btn').addEventListener('click', () => {
+            activeStage = 'ALL';
+            activeCampus = 'ALL';
+            searchQuery = '';
+            searchInput.value = '';
+            renderAll();
+          });
+          return;
+        }
+
+        appList.innerHTML = filtered.map(a => {
+          if (editingId === a.id) {
+            return `
+              <article class="bg-surface-elevated border border-primary p-gutter-lg panel-enter">
+                <div class="flex items-center justify-between border-b border-divider pb-gutter-sm mb-gutter-md">
+                  <h2 class="font-headline text-headline-sm uppercase text-on-surface">EDIT APPLICATION</h2>
+                  <button type="button" data-cancel-edit class="w-7 h-7 inline-flex items-center justify-center border border-border text-surface-secondary hover:border-primary hover:text-primary" aria-label="Close inline edit">
+                    <i class="ph ph-x text-base" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <form data-inline-edit-form="${a.id}" class="grid grid-cols-2 gap-gutter-md">
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-xs uppercase text-surface-secondary">COMPANY</span>
+                    <input name="company" type="text" required value="${a.company}" class="bg-canvas text-on-surface font-body text-body-sm px-gutter-sm py-1.5 border border-border rounded-none focus:border-primary focus:ring-0">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-xs uppercase text-surface-secondary">JOB DESCRIPTION LINK</span>
+                    <input name="url" type="url" required value="${a.url}" class="bg-canvas text-on-surface font-body text-body-sm px-gutter-sm py-1.5 border border-border rounded-none focus:border-primary focus:ring-0">
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-xs uppercase text-surface-secondary">STAGE</span>
+                    <select name="stage" class="bg-canvas text-on-surface font-body text-body-sm px-gutter-sm py-1.5 border border-border rounded-none focus:border-primary focus:ring-0">
+                      ${STAGES.map(s => `<option value="${s}" ${s === a.stage ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                  </label>
+                  <label class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-xs uppercase text-surface-secondary">CAMPUS</span>
+                    <select name="campus" class="bg-canvas text-on-surface font-body text-body-sm px-gutter-sm py-1.5 border border-border rounded-none focus:border-primary focus:ring-0">
+                      <option value="OFF CAMPUS" ${a.campus === 'OFF CAMPUS' ? 'selected' : ''}>OFF CAMPUS</option>
+                      <option value="ON CAMPUS" ${a.campus === 'ON CAMPUS' ? 'selected' : ''}>ON CAMPUS</option>
+                    </select>
+                  </label>
+                  <label class="col-span-2 flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-xs uppercase text-surface-secondary">NOTES</span>
+                    <textarea name="note" rows="2" maxlength="1000" class="bg-canvas text-on-surface font-body text-body-sm px-gutter-sm py-1.5 border border-border rounded-none focus:border-primary focus:ring-0">${a.note}</textarea>
+                  </label>
+                  <div class="col-span-2 flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+                    <button type="button" data-cancel-edit class="px-gutter-md py-1.5 border border-border font-label text-label-xs uppercase text-surface-secondary hover:border-primary hover:text-on-surface">CANCEL</button>
+                    <button type="submit" class="px-gutter-md py-1.5 bg-primary text-on-primary border border-primary font-label text-label-xs uppercase hover:bg-primary-hover">SAVE CHANGES</button>
+                  </div>
+                </form>
+              </article>
+            `;
+          }
+
+          const logoHtml = a.logoType === 'svg'
+            ? `<div class="w-12 h-12 shrink-0 ${a.svgBg} border border-border flex items-center justify-center font-headline text-headline-sm ${a.svgColor}" aria-hidden="true">${a.svgMark}</div>`
+            : `<div class="w-12 h-12 shrink-0 ${a.avatarBg} border border-border flex items-center justify-center font-headline text-headline-md ${a.avatarText}" aria-hidden="true">${a.company.charAt(0).toUpperCase()}</div>`;
+
+          return `
+            <article class="bg-surface border border-divider p-gutter-lg transition-colors duration-hover-snap hover:border-primary flex flex-col gap-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-lg">
+                <div class="flex items-start gap-gutter-md min-w-0">
+                  ${logoHtml}
+                  <div class="min-w-0 flex flex-col gap-1">
+                    <h2 class="font-headline text-headline-sm text-on-surface truncate">${a.company}</h2>
+                    <a href="${a.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-body text-body-sm text-cyan hover:underline w-fit">
+                      <span>${a.host}</span>
+                      <i class="ph ph-arrow-up-right text-sm" aria-hidden="true"></i>
+                    </a>
+                    <div class="flex flex-wrap items-center gap-gutter-sm pt-0.5">
+                      <span class="px-gutter-xs py-0.5 bg-surface-elevated border border-border rounded-tag font-label text-label-xs uppercase text-surface-secondary">${a.campus}</span>
+                      <span class="font-body text-label-xs uppercase text-surface-muted tabular-nums">APPLIED ${a.date}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-gutter-sm shrink-0">
+                  <select
+                    aria-label="Stage for ${a.company}"
+                    data-stage-select="${a.id}"
+                    class="bg-canvas text-on-surface font-body text-label-xs py-1 pl-gutter-sm pr-7 border border-border rounded-none focus:border-primary focus:ring-0"
+                  >
+                    ${STAGES.map(s => `<option value="${s}" ${s === a.stage ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                  <button type="button" data-edit-id="${a.id}" class="inline-flex items-center gap-1 px-gutter-sm py-1 border border-border font-label text-label-xs uppercase text-surface-secondary hover:border-primary hover:text-primary transition-colors duration-hover-snap">
+                    <i class="ph ph-pencil-simple text-sm" aria-hidden="true"></i>
+                    <span>EDIT</span>
+                  </button>
+                  <button type="button" data-delete-id="${a.id}" class="inline-flex items-center gap-1 px-gutter-sm py-1 border border-border font-label text-label-xs uppercase text-surface-secondary hover:border-danger hover:text-danger transition-colors duration-hover-snap">
+                    <i class="ph ph-trash text-sm" aria-hidden="true"></i>
+                    <span>DELETE</span>
+                  </button>
+                </div>
+              </div>
+
+              ${a.note ? `<p class="font-body text-body-sm text-surface-secondary line-clamp-2 pl-[60px]">${a.note}</p>` : ''}
+
+              <div class="pl-[60px] pt-1 border-t border-divider/60 flex items-center justify-between">
+                ${renderStageRail(a.stage, animateId, a.id)}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // Wire row controls
+        appList.querySelectorAll('[data-stage-select]').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            const id = Number(sel.getAttribute('data-stage-select'));
+            const item = apps.find(x => x.id === id);
+            if (item) {
+              item.stage = e.target.value;
+              renderAll(id);
+            }
+          });
+        });
+
+        appList.querySelectorAll('[data-edit-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            editingId = Number(btn.getAttribute('data-edit-id'));
+            renderRows();
+          });
+        });
+
+        appList.querySelectorAll('[data-cancel-edit]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            editingId = null;
+            renderRows();
+          });
+        });
+
+        appList.querySelectorAll('[data-inline-edit-form]').forEach(form => {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = Number(form.getAttribute('data-inline-edit-form'));
+            const item = apps.find(x => x.id === id);
+            if (item) {
+              item.company = form.company.value.trim() || item.company;
+              item.url = form.url.value.trim() || item.url;
+              item.stage = form.stage.value;
+              item.campus = form.campus.value;
+              item.note = form.note.value.trim();
+            }
+            editingId = null;
+            renderAll(id);
+          });
+        });
+
+        appList.querySelectorAll('[data-delete-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            pendingDeleteId = Number(btn.getAttribute('data-delete-id'));
+            const item = apps.find(x => x.id === pendingDeleteId);
+            document.getElementById('delete-modal-title').textContent = `Delete the ${item ? item.company : ''} application?`;
+            document.getElementById('delete-modal-overlay').hidden = false;
+          });
+        });
+      }
+
+      function renderAll(animateId = null) {
+        renderSidebar();
+        renderRows(animateId);
+      }
+
+      campusBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCampus = btn.getAttribute('data-campus');
+          renderAll();
+        });
+      });
+
+      clearFiltersBtn.addEventListener('click', () => {
+        activeStage = 'ALL';
+        activeCampus = 'ALL';
+        searchQuery = '';
+        searchInput.value = '';
+        renderAll();
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          searchQuery = e.target.value;
+          renderRows();
+        }, 300);
+      });
+
+      // Avatar dropdown
+      const avatarBtn = document.getElementById('avatar-menu-btn');
+      const avatarDropdown = document.getElementById('avatar-dropdown');
+      avatarBtn.addEventListener('click', () => {
+        const open = !avatarDropdown.hidden;
+        avatarDropdown.hidden = open;
+        avatarBtn.setAttribute('aria-expanded', String(!open));
+      });
+
+      // Add Drawer
+      const addOverlay = document.getElementById('add-drawer-overlay');
+      document.getElementById('top-add-btn').addEventListener('click', () => { addOverlay.hidden = false; });
+      document.getElementById('close-drawer-btn').addEventListener('click', () => { addOverlay.hidden = true; });
+      document.getElementById('cancel-drawer-btn').addEventListener('click', () => { addOverlay.hidden = true; });
+      document.getElementById('add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const url = document.getElementById('add-url').value.trim();
+        const company = document.getElementById('add-company').value.trim();
+        if (!company || !url) return;
+        let host = 'company.com';
+        try { host = new URL(url).hostname; } catch (_) {}
+        apps.unshift({
+          id: Date.now(),
+          company,
+          host,
+          url,
+          campus: document.getElementById('add-campus').value,
+          date: '19 DEC 2026',
+          stage: document.getElementById('add-stage').value,
+          note: document.getElementById('add-notes').value.trim(),
+          logoType: 'letter',
+          avatarBg: 'bg-avatar-lime',
+          avatarText: 'text-primary'
+        });
+        e.target.reset();
+        addOverlay.hidden = true;
+        renderAll();
+      });
+
+      // Delete Modal
+      const delOverlay = document.getElementById('delete-modal-overlay');
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => { delOverlay.hidden = true; });
+      document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+        if (pendingDeleteId !== null) {
+          apps = apps.filter(x => x.id !== pendingDeleteId);
+          pendingDeleteId = null;
+          renderAll();
+        }
+        delOverlay.hidden = true;
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          addOverlay.hidden = true;
+          delOverlay.hidden = true;
+          avatarDropdown.hidden = true;
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAUNTLET — Add / Edit Application (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas': '#080808',
+        'surface': '#111113',
+        'on-surface': '#F0F0F0',
+        'surface-elevated': '#18181C',
+        'on-surface-elevated': '#F0F0F0',
+        'surface-secondary': '#A0A0A8',
+        'surface-muted': '#818187',
+        'surface-disabled': '#3A3A40',
+        'border': '#2A2A30',
+        'divider': '#1E1E22',
+        'primary': '#AAFF00',
+        'on-primary': '#080808',
+        'primary-hover': '#C8FF47',
+        'primary-pressed': '#88CC00',
+        'danger': '#FF2D78',
+        'on-danger': '#080808',
+        'cyan': '#00E5FF',
+        'on-cyan': '#080808',
+        'avatar-lime': '#1A1F10',
+        'avatar-cyan': '#101E22',
+        'avatar-magenta': '#221018',
+        'avatar-violet': '#181424',
+        'avatar-amber': '#201B10',
+        'avatar-emerald': '#101E16',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'tag': '2px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'topbar': '52px',
+        'sidebar-left': '220px',
+        'sidebar-right': '280px',
+      },
+      fontFamily: {
+        'wordmark': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"IBM Plex Mono"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'wordmark-hero': ['96px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-hero-mobile': ['64px', { lineHeight: '0.95', letterSpacing: '0.04em', fontWeight: '400' }],
+        'wordmark-nav': ['22px', { lineHeight: '1', letterSpacing: '0.05em', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '1.7', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '1.55', letterSpacing: '0em', fontWeight: '400' }],
+        'section-label': ['12px', { lineHeight: '16px', letterSpacing: '0.2em', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+        'label-xs': ['12px', { lineHeight: '14px', letterSpacing: '0.1em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'hover-snap': '80ms',
+        'pip-pop': '120ms',
+        'surface-enter': '140ms',
+      },
+      transitionDelay: {
+        'hover-snap': '0ms',
+        'pip-pop': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-snap': 'ease-out',
+        'pip-pop': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .sheet-enter { animation: sheet-up 140ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @keyframes sheet-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sheet-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body min-h-[884px] relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-primary focus:text-on-primary focus:px-gutter-md focus:py-gutter-xs focus:font-label focus:text-label-sm">
+    Skip to content
+  </a>
+
+  <svg class="fixed inset-0 w-full h-full pointer-events-none z-50 opacity-[0.035]" aria-hidden="true">
+    <filter id="gauntlet-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gauntlet-noise)"></rect>
+  </svg>
+
+  <!-- Full-screen Mobile Sheet -->
+  <main id="main-content" class="min-h-[884px] bg-surface-elevated flex flex-col pb-24 sheet-enter" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="bg-canvas border-b border-divider px-gutter-lg py-gutter-xs flex items-center gap-1 overflow-x-auto">
+      <button type="button" data-m-frame="empty" class="px-2 py-0.5 font-label text-label-xs uppercase border border-border text-surface-secondary shrink-0">EMPTY</button>
+      <button type="button" data-m-frame="filled" class="px-2 py-0.5 font-label text-label-xs uppercase border border-primary bg-surface-elevated text-on-surface shrink-0">FILLED</button>
+      <button type="button" data-m-frame="warn" class="px-2 py-0.5 font-label text-label-xs uppercase border border-border text-surface-secondary shrink-0">WARN</button>
+      <button type="button" data-m-frame="error" class="px-2 py-0.5 font-label text-label-xs uppercase border border-border text-surface-secondary shrink-0">ERROR</button>
+      <button type="button" data-m-frame="edit" class="px-2 py-0.5 font-label text-label-xs uppercase border border-border text-surface-secondary shrink-0">EDIT</button>
+    </div>
+
+    <header class="px-gutter-lg py-gutter-md border-b border-divider flex items-center justify-between">
+      <h1 id="m-heading" class="font-headline text-headline-md uppercase text-on-surface">NEW APPLICATION</h1>
+      <button type="button" aria-label="Close sheet" class="w-8 h-8 inline-flex items-center justify-center border border-border text-surface-secondary">
+        <i class="ph ph-x text-base" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <form id="m-form" novalidate class="flex-1 px-gutter-lg py-gutter-lg pb-28 flex flex-col gap-gutter-md">
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-section-label uppercase text-surface-secondary">JOB DESCRIPTION LINK *</span>
+        <input id="m-url" type="url" placeholder="https://" value="https://stripe.com/jobs/listing/backend-engineer" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0">
+      </label>
+
+      <div id="m-logo-box" class="bg-surface border border-border p-gutter-md flex items-center gap-gutter-md">
+        <div id="m-logo-glyph" class="w-12 h-12 shrink-0 bg-avatar-violet border border-border flex items-center justify-center font-headline text-headline-md text-on-surface" aria-hidden="true">S/</div>
+        <p id="m-logo-hint" class="font-body text-body-sm text-surface-secondary">LOGO FOR stripe.com</p>
+      </div>
+
+      <div id="m-warn-box" hidden class="bg-surface border border-danger p-gutter-md flex items-start gap-gutter-sm">
+        <i class="ph ph-warning text-base text-danger shrink-0 mt-0.5" aria-hidden="true"></i>
+        <p class="font-body text-body-sm text-on-surface">This link is from a job board, so its logo would be wrong. Add the company website below.</p>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-section-label uppercase text-surface-secondary">COMPANY *</span>
+        <input id="m-company" type="text" placeholder="Stripe" value="Stripe" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0">
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-section-label uppercase text-surface-secondary">COMPANY WEBSITE</span>
+        <input id="m-website" type="text" placeholder="stripe.com" value="stripe.com" class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none focus:border-primary focus:ring-0">
+      </label>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" id="m-off-btn" class="bg-canvas border border-primary p-gutter-md font-label text-label-xs uppercase text-on-surface text-left">OFF CAMPUS</button>
+        <button type="button" id="m-on-btn" class="bg-canvas border border-border p-gutter-md font-label text-label-xs uppercase text-surface-secondary text-left">ON CAMPUS</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-section-label uppercase text-surface-secondary">STAGE</span>
+          <select id="m-stage" class="w-full bg-canvas text-on-surface font-body text-body-sm px-gutter-sm py-gutter-sm border border-border rounded-none">
+            <option>Applied</option><option>OA</option><option>TR1</option><option>TR2</option><option>TR3</option><option>HR Round</option><option>Offer</option><option>Rejected</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-section-label uppercase text-surface-secondary">APPLIED ON</span>
+          <input type="date" value="2026-12-19" class="w-full bg-canvas text-on-surface font-body text-body-sm px-gutter-sm py-gutter-sm border border-border rounded-none">
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-section-label uppercase text-surface-secondary">NOTES</span>
+          <span id="m-counter" class="font-body text-label-xs text-surface-secondary tabular-nums">0 / 1000</span>
+        </div>
+        <textarea id="m-notes" rows="3" maxlength="1000" placeholder="Optional notes..." class="w-full bg-canvas text-on-surface font-body text-body-md px-gutter-md py-gutter-sm border border-border rounded-none"></textarea>
+      </label>
+
+      <div id="m-error-box" role="alert" hidden class="bg-surface border border-danger p-gutter-md flex items-start gap-gutter-sm">
+        <i class="ph ph-warning-octagon text-base text-danger shrink-0 mt-0.5" aria-hidden="true"></i>
+        <p class="font-body text-body-sm text-on-surface">company is required (1 to 100 characters)</p>
+      </div>
+    </form>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div class="fixed bottom-0 inset-x-0 bg-surface border-t border-divider p-gutter-lg flex items-center gap-gutter-sm">
+      <button type="button" class="px-gutter-lg py-gutter-md border border-border font-label text-label-sm uppercase text-surface-secondary">CANCEL</button>
+      <button id="m-submit-btn" type="submit" form="m-form" class="flex-1 bg-primary text-on-primary font-label text-label-sm uppercase py-gutter-md border border-primary shadow-[0_0_12px_rgba(170,255,0,0.4)]">
+        ADD APPLICATION
+      </button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const btns = document.querySelectorAll('[data-m-frame]');
+      const heading = document.getElementById('m-heading');
+      const url = document.getElementById('m-url');
+      const company = document.getElementById('m-company');
+      const website = document.getElementById('m-website');
+      const logoBox = document.getElementById('m-logo-box');
+      const warnBox = document.getElementById('m-warn-box');
+      const errBox = document.getElementById('m-error-box');
+      const submitBtn = document.getElementById('m-submit-btn');
+      const notes = document.getElementById('m-notes');
+      const counter = document.getElementById('m-counter');
+
+      notes.addEventListener('input', () => { counter.textContent = `${notes.value.length} / 1000`; });
+
+      btns.forEach(b => {
+        b.addEventListener('click', () => {
+          const f = b.getAttribute('data-m-frame');
+          btns.forEach(x => {
+            const act = x === b;
+            x.className = `px-2 py-0.5 font-label text-label-xs uppercase border shrink-0 ${act ? 'border-primary bg-surface-elevated text-on-surface' : 'border-border text-surface-secondary'}`;
+          });
+          warnBox.hidden = f !== 'warn';
+          errBox.hidden = f !== 'error';
+          logoBox.hidden = f === 'empty' || f === 'warn';
+          heading.textContent = f === 'edit' ? 'EDIT APPLICATION' : 'NEW APPLICATION';
+          submitBtn.textContent = f === 'edit' ? 'SAVE CHANGES' : 'ADD APPLICATION';
+          if (f === 'empty') { url.value = ''; company.value = ''; website.value = ''; }
+          if (f === 'filled') { url.value = 'https://stripe.com/jobs/backend'; company.value = 'Stripe'; website.value = 'stripe.com'; }
+          if (f === 'warn') { url.value = 'https://boards.greenhouse.io/razorpay/jobs/49120'; company.value = 'Razorpay'; website.value = ''; }
+          if (f === 'error') { url.value = 'https://linear.app/careers'; company.value = ''; website.value = 'linear.app'; }
+          if (f === 'edit') { url.value = 'https://atlassian.com/careers'; company.value = 'Atlassian'; website.value = 'atlassian.com'; }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
